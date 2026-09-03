@@ -8,18 +8,22 @@ $auteur = 'Ian Lapierre';
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <title><?= htmlspecialchars($nomProjet) ?></title>
+    <title><?= htmlspecialchars($nomProjet) ?> - Accueil</title>
   </head>
   <body>
     <h1><?= htmlspecialchars($nomProjet) ?></h1>
-    
     <ul>
+      <li><a href="index.php">Accueil</a></li>
       <li>Sélections</li>
       <li>À propos</li>
+      <li><a href="recits.php">Recits</a></li>
       <li>Se connecter</li>
     </ul>
 
-    <h2>Le grand club de lecture</h2>
+    <h2>Accueil</h2>
+
+
+    <h3>Le grand club de lecture</h3>
     <p>
       L'aspect le plus difficile de la lecture est la décision. Bookino offre régulièrement
       des livres s'agissant de propositions partagées par d'autres utilisateurs. Les sélections
