@@ -27,14 +27,14 @@ $auteur = 'Ian Lapierre';
     </p>
 
     <ol>
-      <li>Comme membre, je veux voter pour prochain livre du moment.</li>
+      <li>Comme membre, je veux voter pour le prochain livre du moment.</li>
       <li>Comme membre, je veux commenter sur le livre du moment.</li>
       <li>Comme membre, je veux être en mesure d'utiliser l'application sans divulgâcher le livre.</li>
-      <li>Comme membre, je veux me connecter a l'application afin de sauvegarder mes interactions.</li>
-      <li></li>
-      <li></li>
-      <li></li>
-      <li></li>
+      <li>Comme membre, je veux me connecter à l'application afin de sauvegarder mes intéractions.</li>
+      <li>Comme membre, je veux proposer un livre afin qu'il soit soumis au vote des autres membres.</li>
+      <li>Comme membre, je veux consulter l'historique des livres déjà lus par le club afin de ne pas voter pour un livre déjà sélectionné.</li>
+      <li>Comme membre, je veux voir la fiche détaillée d'un livre (résumé, auteur, genre) afin de faire un choix de vote éclairé.</li>
+      <li>Comme administrateur, je veux gérer les propositions de livres afin de retirer celles qui sont inappropriées ou en double.</li>
     </ol>
   </body>
   <footer>
