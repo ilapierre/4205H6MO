@@ -1,4 +1,4 @@
-# Projet 4205H6MO - Bookio
+# Projet 4205H6MO - Bookino
 ## Description
 L'aspect le plus difficile de la lecture est la décision. Bookino offre régulièrement
 des livres s'agissant de propositions partagées par d'autres utilisateurs. Les sélections
