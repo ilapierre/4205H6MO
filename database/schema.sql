@@ -37,6 +37,7 @@ CREATE TABLE livres (
     auteur_id INT NOT NULL,
     statut ENUM('propose', 'vote_en_cours', 'lu') NOT NULL DEFAULT 'propose',
     date_lecture DATE NULL,
+    image VARCHAR(255) NULL,
     FOREIGN KEY (auteur_id) REFERENCES auteurs(id)
 );
 

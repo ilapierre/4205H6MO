@@ -4,16 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h1><?= htmlspecialchars($nomProjet, ENT_QUOTES, 'UTF-8') ?></h1>
-    <ul>
-        <li><a href="index.php">Accueil</a></li>
-        <li><a href="recits.php">Recits</a></li>
-        <li><a href="livres.php">Livres</a></li>
-        <li>À propos</li>
-        <li>Se connecter</li>
-    </ul>
+    <nav>
+        <ul>
+            <li><a href="index.php">Accueil</a></li>
+            <li><a href="recits.php">Recits</a></li>
+            <li><a href="livres.php">Livres</a></li>
+            <li>À propos</li>
+            <li>Se connecter</li>
+        </ul>
+    </nav>
 
     <main>
         <?= $contenu ?>

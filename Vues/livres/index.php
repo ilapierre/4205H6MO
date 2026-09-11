@@ -8,6 +8,7 @@
     <?php foreach ($livres as $livre): ?>
         <article>
             <h2><?= htmlspecialchars($livre['titre'], ENT_QUOTES, 'UTF-8') ?></h2>
+            <img src="<?= htmlspecialchars($livre['image'], ENT_QUOTES, 'UTF-8') ?>" alt="Couverture">
             <p><strong><?= htmlspecialchars($livre['resume'], ENT_QUOTES, 'UTF-8') ?></strong></p>
             <p>Genre : <?= htmlspecialchars($livre['genre'], ENT_QUOTES, 'UTF-8') ?></p>
             <p>Statut : <?= htmlspecialchars($livre['statut'], ENT_QUOTES, 'UTF-8') ?></p>
