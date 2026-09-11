@@ -11,7 +11,8 @@ try {
 } catch (Throwable $exception) {
     error_log($exception->getMessage());
 
-    $titrePage = 'Erreur';
+    $nomProjet = 'Bookino';
+    $titrePage = $nomProjet . ' - Erreur';
     $messageErreur = 'Impossible de charger les livres.';
     require __DIR__ . '/Vues/erreur.php';
 }

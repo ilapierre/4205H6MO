@@ -1,6 +1,6 @@
 <?php ob_start(); ?>
 
-<h1>Erreur</h1>
+<h2>Erreur</h2>
 <p><?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?></p>
 
 <?php

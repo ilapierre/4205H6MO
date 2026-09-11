@@ -1,6 +1,6 @@
 <?php ob_start(); ?>
 
-<h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></h1>
+<h2>Livres</h2>
 
 <?php if ($livres === []): ?>
     <p>Aucun livre n'est disponible.</p>
