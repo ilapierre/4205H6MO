@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-function obtenirArticles(PDO $pdo): array
+function obtenirLivres(PDO $pdo): array
 {
     $requete = $pdo->prepare(
-        'SELECT id, titre, resume, contenu, date_publie
-         FROM articles
-         ORDER BY date_publie DESC, id DESC'
+        'SELECT id, titre, resume, genre, auteur_id, statut, date_lecture
+         FROM livres
+         ORDER BY date_lecture DESC, id DESC'
     );
     $requete->execute();
 

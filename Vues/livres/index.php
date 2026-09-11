@@ -2,17 +2,18 @@
 
 <h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></h1>
 
-<?php if ($articles === []): ?>
-    <p>Aucun article n'est disponible.</p>
+<?php if ($livres === []): ?>
+    <p>Aucun livre n'est disponible.</p>
 <?php else: ?>
-    <?php foreach ($articles as $article): ?>
+    <?php foreach ($livres as $livre): ?>
         <article>
-            <h2><?= htmlspecialchars($article['titre'], ENT_QUOTES, 'UTF-8') ?></h2>
-            <p><strong><?= htmlspecialchars($article['resume'], ENT_QUOTES, 'UTF-8') ?></strong></p>
-            <p><?= nl2br(htmlspecialchars($article['contenu'], ENT_QUOTES, 'UTF-8')) ?></p>
+            <h2><?= htmlspecialchars($livre['titre'], ENT_QUOTES, 'UTF-8') ?></h2>
+            <p><strong><?= htmlspecialchars($livre['resume'], ENT_QUOTES, 'UTF-8') ?></strong></p>
+            <p>Genre : <?= htmlspecialchars($livre['genre'], ENT_QUOTES, 'UTF-8') ?></p>
+            <p>Statut : <?= htmlspecialchars($livre['statut'], ENT_QUOTES, 'UTF-8') ?></p>
             <small>
-                Publié le
-                <?= htmlspecialchars($article['date_publie'], ENT_QUOTES, 'UTF-8') ?>
+                Lu le
+                <?= htmlspecialchars($livre['date_lecture'], ENT_QUOTES, 'UTF-8') ?>
             </small>
         </article>
     <?php endforeach; ?>

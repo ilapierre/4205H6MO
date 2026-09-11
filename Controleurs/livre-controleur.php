@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-function afficherArticles(PDO $pdo): void
+function afficherLivres(PDO $pdo): void
 {
-    $articles = obtenirArticles($pdo);
-    $titrePage = 'Blogue du chapitre 2';
+    $livres = obtenirLivres($pdo);
+    $titrePage = 'Livres';
 
-    require __DIR__ . '/../Vues/articles/index.php';
+    require __DIR__ . '/../Vues/livres/index.php';
 }
