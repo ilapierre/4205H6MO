@@ -3,9 +3,9 @@
 <h1><?= htmlspecialchars($nomProjet, ENT_QUOTES, 'UTF-8') ?></h1>
 <ul>
     <li><a href="index.php">Accueil</a></li>
-    <li>Sélections</li>
-    <li>À propos</li>
     <li><a href="recits.php">Recits</a></li>
+    <li><a href="livres.php">Livres</a></li>
+    <li>À propos</li>
     <li>Se connecter</li>
 </ul>
 
