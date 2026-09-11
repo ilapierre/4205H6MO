@@ -1,0 +1,118 @@
+body {
+    max-width: 720px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1.6;
+    color: #2e2b28;
+    background: #e8dcc4;
+}
+
+main {
+    flex: 1;
+}
+
+/* évite le double espace en haut causé par le flexbox sur body */
+main > :first-child {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.25rem;
+    color: #8a4f4f;
+}
+
+/* Nav */
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    margin: 0 0 2rem;
+    border-top: 1px solid #d8c6a3;
+    border-bottom: 1px solid #d8c6a3;
+}
+
+/* pousse "Se connecter" a droite */
+nav ul li:last-child {
+    margin-left: auto;
+}
+
+a {
+    color: #46707a;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #8a4f4f;
+    text-decoration: underline;
+}
+
+h2, h3 {
+    margin-top: 2rem;
+}
+
+/* Liste des livres */
+article {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #d8c6a3;
+}
+
+article img {
+    width: 100px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+article h2 {
+    margin-top: 0;
+}
+
+/* écran étroit */
+@media (max-width: 480px) {
+    article {
+        flex-direction: column;
+    }
+
+    article img {
+        width: 140px;
+    }
+}
+
+small {
+    color: #7a6f5c;
+}
+
+/* footer collé en bas & centré */
+footer {
+    margin-top: 3rem;
+    color: #7a6f5c;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+footer hr {
+    width: 200px;
+    margin: 0 auto 1rem;
+    border: none;
+    border-top: 1px solid #d8c6a3;
+}
