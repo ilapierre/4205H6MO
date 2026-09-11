@@ -12,6 +12,7 @@ try {
     error_log($exception->getMessage());
 
     $nomProjet = 'Bookino';
+    $auteur = 'Ian Lapierre';
     $titrePage = $nomProjet . ' - Erreur';
     $messageErreur = 'Impossible de charger les livres.';
     require __DIR__ . '/Vues/erreur.php';

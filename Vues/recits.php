@@ -70,11 +70,6 @@
     </li>
 </ol>
 
-<footer>
-    <hr>
-    <p>Auteur: <?= htmlspecialchars($auteur, ENT_QUOTES, 'UTF-8') ?></p>
-</footer>
-
 <?php
 $contenu = ob_get_clean();
 require __DIR__ . '/gabarit.php';

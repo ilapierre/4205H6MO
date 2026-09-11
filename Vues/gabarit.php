@@ -18,5 +18,10 @@
     <main>
         <?= $contenu ?>
     </main>
+
+    <footer>
+        <hr>
+        <p>Auteur: <?= htmlspecialchars($auteur, ENT_QUOTES, 'UTF-8') ?></p>
+    </footer>
 </body>
 </html>
