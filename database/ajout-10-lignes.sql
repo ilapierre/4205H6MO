@@ -21,3 +21,10 @@ INSERT INTO livres (titre, resume, genre, auteur_id, statut, date_lecture, image
     ('Roadside Picnic', 'Trente ans après le passage énigmatique d''extraterrestres, des « Zones » truffées d''anomalies mortelles et d''artefacts convoités subsistent sur Terre. Redrick Schuhart, un « stalker », y pénètre illégalement pour en extraire des objets à revendre. Le roman a inspiré le film Stalker d''Andreï Tarkovski (1979, dont les frères Strougatski ont eux-mêmes écrit le scénario) ainsi que la série de jeux vidéo S.T.A.L.K.E.R. de GSC Game World, débutée en 2007.', 'Science-fiction', 4, 'lu', '2024-09-05', 'https://covers.openlibrary.org/b/isbn/9781613743416-M.jpg'),
     ('The Hitchhiker''s Guide to the Galaxy', 'Quelques instants avant la destruction de la Terre, Arthur Dent est sauvé par son ami Ford Prefect, en réalité un extraterrestre enquêteur pour un guide galactique, avec qui il part parcourir l''espace.', 'Science-fiction', 5, 'lu', '2025-06-30', 'https://covers.openlibrary.org/b/isbn/9780345391803-M.jpg'),
     ('The Restaurant at the End of the Universe', 'Suite des aventures d''Arthur Dent et de ses compagnons, qui se retrouvent au Restaurant de la fin de l''Univers, où les clients regardent la fin de toute chose comme un simple spectacle.', 'Science-fiction', 5, 'vote_en_cours', NULL, 'https://covers.openlibrary.org/b/isbn/9780345391810-M.jpg');
+
+INSERT INTO commentaires (membre_id, livre_id, contenu, date_creation) VALUES
+    (NULL, 1, 'Un roman court mais d''une densité philosophique remarquable. La plage reste gravée dans la mémoire.', '2026-08-10 09:15:00'),
+    (NULL, 1, 'La prose de Camus est d''une clarté déconcertante. On ressort troublé de cette lecture.', '2026-08-12 14:30:00'),
+    (NULL, 5, 'Raskolnikov est l''un des personnages les plus complexes que j''aie rencontrés en littérature.', '2026-08-15 11:00:00'),
+    (NULL, 8, 'L''atmosphère de la Zone est oppressante. On comprend pourquoi Tarkovski en a fait un film.', '2026-08-20 16:45:00'),
+    (NULL, 9, 'Drôle et profond à la fois. La serviette de bain mérite son statut culte.', '2026-08-22 10:00:00');
