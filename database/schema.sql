@@ -53,7 +53,7 @@ CREATE TABLE votes (
 
 CREATE TABLE commentaires (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    membre_id INT NOT NULL,
+    membre_id INT NULL,
     livre_id INT NOT NULL,
     contenu TEXT NOT NULL,
     est_divulgation BOOLEAN NOT NULL DEFAULT FALSE,

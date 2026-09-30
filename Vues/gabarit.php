@@ -10,9 +10,9 @@
     <h1><?= htmlspecialchars($nomProjet, ENT_QUOTES, 'UTF-8') ?></h1>
     <nav>
         <ul>
-            <li><a href="index.php">Accueil</a></li>
-            <li><a href="recits.php">Recits</a></li>
-            <li><a href="livres.php">Livres</a></li>
+            <li><a href="index.php?action=accueil">Accueil</a></li>
+            <li><a href="index.php?action=recits">Récits</a></li>
+            <li><a href="index.php?action=livres">Livres</a></li>
             <li>À propos</li>
             <li>Se connecter</li>
         </ul>
