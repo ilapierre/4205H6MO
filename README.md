@@ -1,53 +1,59 @@
-# Bookino - Projet 420-5H6-MO
-## Description
-L'aspect le plus difficile de la lecture est la décision. Bookino offre régulièrement
-des livres s'agissant de propositions partagées par d'autres utilisateurs. Les sélections
-sont votées et la discussion des oeuvres est au rendez-vous!
-___
-## Stack technique
-- AMPPS
-- Apache
-- PHP v8.2
-- MySQL & MySQL Workbench
-- IDE
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-#### Extensions PHP requises
-Décommenter (retirer le `;`) dans le `php.ini` d'AMPPS, en adaptant les chemins/versions au besoin :
-- `zend_extension=php_xdebug.dll` — debug
-- `pdo_odbc` — PDO via ODBC
-- `pdo_mysql` — PDO vers MySQL
-- `intl` — i18n (dates, langues, etc.)
-- `mysqli` — accès MySQL (alternative à PDO)
-- `openssl` — TLS/HTTPS, crypto
-___
-## Comment l'utiliser
-1. Cloner le repo de ce projet.
-2. Lancer AMPPS et s'assurer que Php, Apache et MySQL sont activés.
-3. Reconstruire la base de données à partir de MySQL Workbench, connecté à `127.0.0.1:3306` :
-   - Exécuter `database/schema.sql` (crée la BD `bookino` et ses tables).
-   - **OPTIONNEL** - Exécuter `database/ajout-10-lignes.sql` permet de générer un échantillon de données. (ex: Démo)
-4. Changer la variable `<Directory>` dans la configuration Apache pour représenter le répertoire de votre projet.
-```conf
-<Directory "C:/Projets/projet">
-    Options -Indexes +FollowSymLinks
-    AllowOverride All
-    Require all granted
-</Directory>
-```
-5. Établir un `Alias` dans la configuration Apache afin de faciliter l'accès au projet.
-```conf
-Alias /projet "C:/Projets/projet"
-```
-6. Ajouter les variables d'environnement dans la configuration Apache (`httpd.conf`), utilisées par `config/database.php` :
-```conf
-SetEnv DB_HOST "[votre valeur]"
-SetEnv DB_PORT "[votre valeur]"
-SetEnv DB_DATABASE "[votre valeur]"
-SetEnv DB_USERNAME "[votre valeur]"
-SetEnv DB_PASSWORD "[votre valeur]"
-```
-7. Accéder à l'application web via http://localhost:PORT/projet/
-8. Accéder à la base de données à partir de MySQL Workbench avec l'addresse `127.0.0.1:3306`.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-> [!IMPORTANT]
-> Veuillez noter que Apache doit être redémarré après chaque modification.
+## About Laravel
+
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
+
+## Learning Laravel
+
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+## Laravel Sponsors
+
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+
+### Premium Partners
+
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
