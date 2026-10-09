@@ -2,106 +2,45 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/securite.php';
-require_once __DIR__ . '/Modeles/livre-modele.php';
-require_once __DIR__ . '/Modeles/commentaire-modele.php';
-require_once __DIR__ . '/Controleurs/livre-controleur.php';
-require_once __DIR__ . '/Controleurs/commentaire-controleur.php';
-require_once __DIR__ . '/Controleurs/accueil-controleur.php';
-require_once __DIR__ . '/Controleurs/recits-controleur.php';
-require_once __DIR__ . '/Controleurs/erreur-controleur.php';
+require_once __DIR__ . '/Modeles/Livre.php';
+require_once __DIR__ . '/Modeles/Commentaire.php';
+require_once __DIR__ . '/Modeles/Membre.php';
+require_once __DIR__ . '/Services/Authentification.php';
+require_once __DIR__ . '/Vues/Vue.php';
+require_once __DIR__ . '/Controleurs/ControleurErreur.php';
+require_once __DIR__ . '/Controleurs/ControleurLivre.php';
+require_once __DIR__ . '/Controleurs/ControleurCommentaire.php';
+require_once __DIR__ . '/Controleurs/ControleurUtilisateur.php';
+require_once __DIR__ . '/Controleurs/ControleurRecits.php';
+require_once __DIR__ . '/Routage/Routeur.php';
 
-demarrerSession();
-$action = $_GET['action'] ?? 'accueil';
+$authentification      = new Authentification();
+$livres                = new Livre($pdo);
+$commentaires          = new Commentaire($pdo);
+$membres               = new Membre($pdo);
+$vue                   = new Vue($authentification);
+$controleurErreur      = new ControleurErreur($vue);
+$controleurLivre       = new ControleurLivre($livres, $commentaires, $vue, $controleurErreur);
+$controleurCommentaire = new ControleurCommentaire($livres, $commentaires, $vue, $controleurErreur);
+$controleurUtilisateur = new ControleurUtilisateur($membres, $authentification, $vue);
+$controleurRecit       = new ControleurRecit($vue);
+$routeur               = new Routeur($controleurLivre, $controleurCommentaire, $controleurUtilisateur, $controleurErreur, $controleurRecit);
 
 try {
-    require_once __DIR__ . '/config/database.php';
-
-    switch ($action) {
-        case 'livre':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            afficherLivre($pdo, $id);
-            break;
-
-        case 'commentaire-formulaire':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            afficherFormulaireCommentaire($pdo, $id);
-            break;
-
-        case 'commentaire-ajouter':
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-
-            ajouterCommentaireAction($pdo);
-            break;
-
-        case 'confirmer-suppression':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            confirmerSuppressionCommentaire($pdo, $id);
-            break;
-
-        case 'supprimer-commentaire':
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-
-            $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            supprimerCommentaireAction($pdo, $id);
-            break;
-
-        case 'livres':
-            afficherLivres($pdo);
-            break;
-
-        case 'recits':
-            afficherRecits();
-            break;
-
-        case 'accueil':
-            afficherAccueil();
-            break;
-
-        default:
-            afficherErreur('Page introuvable.', 404);
+    $routeur->router();
+} catch (InvalidArgumentException $exception) {
+    $statut = in_array($exception->getCode(), [400, 404], true) ? $exception->getCode() : 400;
+    $controleurErreur->afficher($exception->getMessage(), $statut);
+} catch (RuntimeException $exception) {
+    if (in_array($exception->getCode(), [403, 405], true)) {
+        $controleurErreur->afficher($exception->getMessage(), $exception->getCode());
+    } else {
+        error_log($exception->getMessage());
+        $controleurErreur->afficher('Une erreur empêche le traitement de la demande.', 500);
     }
 } catch (Throwable $exception) {
     error_log($exception->getMessage());
-    afficherErreur('Une erreur empêche le traitement de la demande.', 500);
+    $controleurErreur->afficher('Une erreur empêche le traitement de la demande.', 500);
 }

@@ -2,7 +2,7 @@
     <h2>Commentaires</h2>
 
     <p>
-        <a href="index.php?action=commentaire-formulaire&id=<?= (int) $livre['id'] ?>">
+        <a href="commentaire-formulaire/<?= (int) $livre['id'] ?>">
             Ajouter un commentaire
         </a>
     </p>
@@ -18,7 +18,7 @@
                     <?= htmlspecialchars($commentaire['date_creation'], ENT_QUOTES, 'UTF-8') ?>
                 </small>
                 <p>
-                    <a href="index.php?action=confirmer-suppression&id=<?= (int) $commentaire['id'] ?>">
+                    <a href="confirmer-suppression/<?= (int) $commentaire['id'] ?>">
                         Supprimer ce commentaire
                     </a>
                 </p>

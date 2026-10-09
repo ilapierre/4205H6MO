@@ -1,5 +1,3 @@
-<?php ob_start(); ?>
-
 <?php $premierChampErreur = array_key_first($erreurs); ?>
 
 <h1>Ajouter un commentaire</h1>
@@ -16,7 +14,7 @@
     </div>
 <?php endif; ?>
 
-<form action="index.php?action=commentaire-ajouter" method="post">
+<form action="commentaire-ajouter" method="post">
     <input type="hidden" name="jeton_csrf"
            value="<?= htmlspecialchars(jetonCsrf(), ENT_QUOTES, 'UTF-8') ?>">
     <input type="hidden" name="livre_id" value="<?= (int) $livre['id'] ?>">
@@ -30,9 +28,5 @@
     <?php endif; ?>
 
     <button type="submit">Ajouter</button>
-    <a href="index.php?action=livre&id=<?= (int) $livre['id'] ?>">Annuler</a>
+    <a href="livre/<?= (int) $livre['id'] ?>">Annuler</a>
 </form>
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';

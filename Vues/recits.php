@@ -1,5 +1,3 @@
-<?php ob_start(); ?>
-
 <h2>Récits</h2>
 <p>
     Sur cette page vous trouverai plusieurs objectifs de développment
@@ -68,8 +66,12 @@
             <li>Chaque retrait de proposition est enregistré dans un historique indiquant qui l'a retirée et à quel moment.</li>
         </ul>
     </li>
+    <li>
+        <b>COMPLET</b> - Comme administrateur, je veux modifier les informations d'un livre afin de corriger les erreurs.
+        <ul>
+            <li>Le formulaire contient d'avance les valeurs actuelles du livre.</li>
+            <li>Une modification invalide (titre vide, résumé vide) affiche un message d'erreur.</li>
+            <li>Une modification valide est enregistrée dans la base de données.</li>
+        </ul>
+    </li>
 </ol>
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/gabarit.php';

@@ -1,6 +1,4 @@
-<?php ob_start(); ?>
-
-<p><a href="index.php?action=livres">Retour aux livres</a></p>
+<p><a href="livres">Retour aux livres</a></p>
 
 <article>
     <h1><?= htmlspecialchars($livre['titre'], ENT_QUOTES, 'UTF-8') ?></h1>
@@ -14,10 +12,7 @@
     <?php if ($livre['date_lecture']): ?>
         <small>Lu le <?= htmlspecialchars($livre['date_lecture'], ENT_QUOTES, 'UTF-8') ?></small>
     <?php endif; ?>
+    <p><a href="livre-modifier/<?= (int) $livre['id'] ?>">Modifier ce livre</a></p>
 </article>
 
 <?php require __DIR__ . '/../commentaires/liste.php'; ?>
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';
