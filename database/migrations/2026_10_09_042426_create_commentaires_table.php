@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('commentaires', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('membre_id')
+                ->constrained('membres')
+                ->cascadeOnDelete();
+            $table->foreignId('livre_id')
+                ->constrained('livres')
+                ->cascadeOnDelete();
+            $table->text('contenu');
+            $table->boolean('est_divulgation')->default(false);
             $table->timestamps();
         });
     }

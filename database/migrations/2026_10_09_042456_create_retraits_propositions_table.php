@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('retraits_propositions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('livre_id')
+                ->constrained('livres')
+                ->cascadeOnDelete();
+            $table->foreignId('admin_id')->constrained('membres');
+            $table->dateTime('date_retrait')->useCurrent();
+            $table->string('raison');
             $table->timestamps();
         });
     }

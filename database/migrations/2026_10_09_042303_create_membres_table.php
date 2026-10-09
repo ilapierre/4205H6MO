@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('membres', function (Blueprint $table) {
             $table->id();
+            $table->string('nom');
+            $table->string('courriel')->unique();
+            $table->string('mot_de_passe');
+            $table->boolean('est_admin')->default(false);
             $table->timestamps();
         });
     }
