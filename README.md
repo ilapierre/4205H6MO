@@ -3,51 +3,110 @@
 L'aspect le plus difficile de la lecture est la décision. Bookino offre régulièrement
 des livres s'agissant de propositions partagées par d'autres utilisateurs. Les sélections
 sont votées et la discussion des oeuvres est au rendez-vous!
-___
+
 ## Stack technique
-- AMPPS
+- Laravel 12
+- PHP 8.2
 - Apache
-- PHP v8.2
-- MySQL & MySQL Workbench
-- IDE
+- MySQL
+- Docker Compose
 
-#### Extensions PHP requises
-Décommenter (retirer le `;`) dans le `php.ini` d'AMPPS, en adaptant les chemins/versions au besoin :
-- `zend_extension=php_xdebug.dll` — debug
-- `pdo_odbc` — PDO via ODBC
-- `pdo_mysql` — PDO vers MySQL
-- `intl` — i18n (dates, langues, etc.)
-- `mysqli` — accès MySQL (alternative à PDO)
-- `openssl` — TLS/HTTPS, crypto
-___
-## Comment l'utiliser
-1. Cloner le repo de ce projet.
-2. Lancer AMPPS et s'assurer que Php, Apache et MySQL sont activés.
-3. Reconstruire la base de données à partir de MySQL Workbench, connecté à `127.0.0.1:3306` :
-   - Exécuter `database/schema.sql` (crée la BD `bookino` et ses tables).
-   - **OPTIONNEL** - Exécuter `database/ajout-10-lignes.sql` permet de générer un échantillon de données. (ex: Démo)
-4. Changer la variable `<Directory>` dans la configuration Apache pour représenter le répertoire de votre projet.
-```conf
-<Directory "C:/Projets/projet">
-    Options -Indexes +FollowSymLinks
-    AllowOverride All
-    Require all granted
-</Directory>
+## Installation
+1. Cloner le dépôt:
+```bash
+git clone https://github.com/ilapierre/4205H6MO
+cd 4205H6MO
 ```
-5. Établir un `Alias` dans la configuration Apache afin de faciliter l'accès au projet.
-```conf
-Alias /projet "C:/Projets/projet"
-```
-6. Ajouter les variables d'environnement dans la configuration Apache (`httpd.conf`), utilisées par `config/database.php` :
-```conf
-SetEnv DB_HOST "[votre valeur]"
-SetEnv DB_PORT "[votre valeur]"
-SetEnv DB_DATABASE "[votre valeur]"
-SetEnv DB_USERNAME "[votre valeur]"
-SetEnv DB_PASSWORD "[votre valeur]"
-```
-7. Accéder à l'application web via http://localhost:PORT/projet/
-8. Accéder à la base de données à partir de MySQL Workbench avec l'addresse `127.0.0.1:3306`.
 
-> [!IMPORTANT]
-> Veuillez noter que Apache doit être redémarré après chaque modification.
+2. Créer le fichier .env à partir de son exemple:
+```bash
+# Linux/MacOS:
+cp .env.example .env
+```
+OU
+```powershell
+# Windows (PowerShell):
+Copy-Item .env.example .env
+```
+
+3. Modifier les variables d'environnement
+Vérifier que les variables suivantes correspondent à l'environnement désiré:
+- `DB_CONNECTION=mysql`
+- `DB_HOST=db`
+- `DB_PORT=3306`
+- `DB_DATABASE=bookino`
+- `DB_USERNAME=user-docker`
+- `DB_PASSWORD=docker_password`
+- `DB_ROOT_PASSWORD=root_password`
+
+4. Construire et démarrer les conteneurs Docker
+```bash
+docker compose up --build -d
+```
+
+5. Installer les dépendances PHP
+Après le démarrage des conteneurs, éxecuter:
+```bash
+docker compose exec app composer install
+```
+
+6. Générer une clé Laravel
+```bash
+docker compose exec app php artisan key:generate
+```
+Cette clé est utilisée lors du chiffrement des cookies et des sessions Laravel.
+
+### Post-installation
+1. Migrer la base de données
+Cela permet de garder l'état de la BD à jour.
+```bash
+docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate:status
+```
+
+1. Vérifier l'état de l'application
+```bash
+# Voir les conteneurs actifs:
+docker compose ps
+
+# Voir les logs de l'application:
+docker compose logs 
+```
+
+2. Ouvrir Bookino dans un navigateur
+<http://127.0.0.1:8080>
+
+### Dépannage
+#### Erreur : `vendor/autoload.php` introuvable
+Installer les dépendances Laravel:
+```bash
+docker compose exec app composer install
+```
+
+#### Erreur : clé Laravel absente
+```bash
+docker compose exec app php artisan key:generate
+```
+Si cela persiste:
+```bash
+docker compose exec app php artisan config:clear
+```
+
+#### Erreur : table manquante dans la BD
+```bash
+docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate:status
+```
+
+#### Erreur : `tempnam(): file created in the system's temporary directory`
+```bash
+docker compose exec app mkdir -p storage/framework/views storage/framework/cache storage/logs bootstrap/cache
+docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+docker compose exec --user www-data app sh -c 'test -w storage/framework/views && echo "Écriture permise"'
+```
+
+#### Autre
+Les logs de l'application contiennent davantage d'informations sur les problèmes survenants:
+```bash
+docker compose logs -f
+```
