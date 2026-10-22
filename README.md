@@ -105,8 +105,11 @@ docker compose exec app chown -R www-data:www-data storage bootstrap/cache
 docker compose exec --user www-data app sh -c 'test -w storage/framework/views && echo "Écriture permise"'
 ```
 
-#### Autre
+#### Autres
 Les logs de l'application contiennent davantage d'informations sur les problèmes survenants:
 ```bash
 docker compose logs -f
 ```
+
+### Récits
+Voir les [récits utilisateurs](docs/recits.md) pour les objectifs de développement.
