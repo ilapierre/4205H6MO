@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\StatutLivre;
+use App\Http\Requests\EnregistrerLivreRequest;
+use App\Models\Livre;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+
+class LivreController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $livres = Livre::query()
+            ->with('auteur:id,nom')
+            ->where('statut', '!=', StatutLivre::LU)
+            ->latest('updated_at')
+            ->paginate(10);
+
+        return view('livres.index', compact('livres'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(): View
+    {
+        return view('livres.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(EnregistrerLivreRequest $request): RedirectResponse
+    {
+        $livre = Livre::create([
+            ...$request->validated(),
+            'statut' => StatutLivre::PROPOSE,
+        ]);
+
+        return redirect()->route('livres.show', $livre)
+            ->with('status', 'Livre créé.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Livre $livre): View
+    {
+        /* NOTE: Ce ne sera jamais le cas puisque `created_at`
+         * est généré dès la création du livre. */
+        abort_if($livre->created_at === null, 404);
+
+        return view('livres.show', [
+            'livre' => $livre->load('auteur'),
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Livre $livre): View
+    {
+        return view('livres.edit', compact('livre'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(EnregistrerLivreRequest $request, Livre $livre): RedirectResponse
+    {
+        $livre->update($request->validated());
+
+        return redirect()->route('livres.show', $livre)
+            ->with('status', 'Livre modifié.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Livre $livre): RedirectResponse
+    {
+        $livre->delete();
+
+        return redirect()->route('livres.index')
+            ->with('status', 'Livre supprimé.');
+    }
+}
