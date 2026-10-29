@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Enums\StatutLivre;
 use App\Http\Requests\EnregistrerLivreRequest;
 use App\Models\Livre;
+use App\Models\Auteur;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class LivreController extends Controller
 {
@@ -37,6 +40,24 @@ class LivreController extends Controller
      */
     public function store(EnregistrerLivreRequest $request): RedirectResponse
     {
+        $auteur = Auteur::query()->firstOrFail();
+
+        $data = $request->safe()->except('image');
+        $path = $request->file('image')?->store('livres', 'public');
+
+        try {
+            $livre = Livre::create([
+                ...$data,
+                'image_path' => $path,
+                'auteur_id' => $auteur->id,
+            ]);
+        } catch (Throwable $exception) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
+
         $livre = Livre::create([
             ...$request->validated(),
             'statut' => StatutLivre::PROPOSE,
@@ -73,7 +94,25 @@ class LivreController extends Controller
      */
     public function update(EnregistrerLivreRequest $request, Livre $livre): RedirectResponse
     {
-        $livre->update($request->validated());
+        $data = $request->safe()->except('image');
+        $newPath = $request->file('image')?->store('livres', 'public');
+        $oldPath = $livre->image_path;
+
+        try {
+            $livre->update([
+                ...$data,
+                ...($newPath ? ['image_path' => $newPath] : []),
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
         return redirect()->route('livres.show', $livre)
             ->with('status', 'Livre modifié.');
@@ -85,6 +124,10 @@ class LivreController extends Controller
     public function destroy(Livre $livre): RedirectResponse
     {
         $livre->delete();
+
+        if ($imagePath = $livre->image_path) {
+            Storage::disk('public')->delete($imagePath);
+        }
 
         return redirect()->route('livres.index')
             ->with('status', 'Livre supprimé.');

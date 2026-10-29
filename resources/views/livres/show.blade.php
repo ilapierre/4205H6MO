@@ -1,6 +1,12 @@
 @if (session('status')) <p>{{ session('status') }}</p> @endif
 
+<p><a href="{{ route('livres.index') }}">Retour aux livres</a></p>
+
 <article>
+    @if ($livre->image_path)
+        <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
+             alt="{{ $livre->title }}">
+    @endif
     <h1>{{ $livre->titre }}</h1>
     <p>Par {{ $livre->auteur->nom }}</p>
     <p>Genre: {{ $livre->genre }}</p>
