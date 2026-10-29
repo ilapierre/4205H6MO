@@ -2,7 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Auteur;
+use App\Models\Commentaire;
+use App\Models\Livre;
+use App\Models\Membre;
+use App\Models\RetraitProposition;
+use App\Models\Vote;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +20,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $admin = Membre::factory()->admin()->create([
+            'nom' => 'Administrateur du club',
+            'courriel' => 'admin@example.test',
         ]);
+
+        Auteur::factory()
+            ->count(5)
+            ->has(Livre::factory()->count(3))
+            ->create();
+
+        Membre::factory()
+            ->count(10)
+            ->has(Commentaire::factory()->count(2))
+            ->create();
+
+        Vote::factory()->count(10)->create();
+
+        RetraitProposition::factory()->create(['admin_id' => $admin->id]);
     }
 }
