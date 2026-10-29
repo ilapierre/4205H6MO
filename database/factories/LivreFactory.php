@@ -19,36 +19,11 @@ class LivreFactory extends Factory
     public function definition(): array
     {
         return [
-            'titre' => rtrim(fake()->sentence(fake()->numberBetween(1, 5)), '.'),
-            'resume' => fake()->optional()->paragraph(),
-            'genre' => fake()->randomElement([
-                'Roman', 'Science-fiction', 'Fantastique', 'Policier',
-                'Biographie', 'Essai', 'Poésie', 'Historique',
-            ]),
+            'titre' => fake()->sentence(4),
+            'resume' => fake()->paragraph(),
+            'genre' => fake()->word(),
             'auteur_id' => Auteur::factory(),
             'statut' => 'propose',
-            'date_lecture' => null,
         ];
-    }
-
-    /**
-     * Indicate that the book is approved, with a reading date.
-     */
-    public function approuve(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'statut' => 'approuve',
-            'date_lecture' => fake()->dateTimeBetween('-6 months', '+6 months'),
-        ]);
-    }
-
-    /**
-     * Indicate that the book is refused.
-     */
-    public function refuse(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'statut' => 'refuse',
-        ]);
     }
 }

@@ -26,14 +26,4 @@ class CommentaireFactory extends Factory
             'est_divulgation' => false,
         ];
     }
-
-    /**
-     * Indicate that the comment contains a spoiler.
-     */
-    public function divulgation(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'est_divulgation' => true,
-        ]);
-    }
 }

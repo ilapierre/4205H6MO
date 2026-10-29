@@ -22,7 +22,7 @@ class VoteFactory extends Factory
         return [
             'membre_id' => Membre::factory(),
             'livre_id' => Livre::factory(),
-            'date_vote' => fake()->dateTimeBetween('-1 month'),
+            'date_vote' => now(),
         ];
     }
 }

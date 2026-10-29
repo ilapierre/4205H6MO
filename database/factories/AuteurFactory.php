@@ -19,7 +19,7 @@ class AuteurFactory extends Factory
     {
         return [
             'nom' => fake()->name(),
-            'biographie' => fake()->optional()->paragraph(),
+            'biographie' => fake()->paragraph(),
         ];
     }
 }

@@ -22,7 +22,7 @@ class RetraitPropositionFactory extends Factory
         return [
             'livre_id' => Livre::factory(),
             'admin_id' => Membre::factory()->admin(),
-            'date_retrait' => fake()->dateTimeBetween('-1 month'),
+            'date_retrait' => now(),
             'raison' => fake()->sentence(),
         ];
     }
