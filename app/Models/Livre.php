@@ -20,6 +20,7 @@ class Livre extends Model
         'auteur_id',
         'statut',
         'date_lecture',
+        'image_path',
     ];
 
     protected function casts(): array
