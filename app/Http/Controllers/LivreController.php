@@ -17,6 +17,7 @@ class LivreController extends Controller
     {
         $livres = Livre::query()
             ->with('auteur:id,nom')
+            ->where('statut', '!=', StatutLivre::LU)
             ->latest('updated_at')
             ->paginate(10);
 
@@ -50,6 +51,8 @@ class LivreController extends Controller
      */
     public function show(Livre $livre): View
     {
+        /* NOTE: Ce ne sera jamais le cas puisque `created_at`
+         * est généré dès la création du livre. */
         abort_if($livre->created_at === null, 404);
 
         return view('livres.show', [
