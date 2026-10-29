@@ -15,4 +15,9 @@
 <input id="auteur_id" name="auteur_id" value="{{ old('auteur_id', $livre?->auteur_id) }}">
 @error('auteur_id') <p>{{ $message }}</p> @enderror
 
+<label for="image">Couverture</label>
+<input id="image" name="image" type="file"
+    accept="image/jpeg,image/png,image/webp">
+@error('image') <p>{{ $message }}</p> @enderror
+
 <button type="submit">Enregistrer</button>
