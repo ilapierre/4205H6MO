@@ -3,6 +3,7 @@
 <article>
     <h1>{{ $livre->titre }}</h1>
     <p>Par {{ $livre->auteur->nom }}</p>
+    <p>Genre: {{ $livre->genre }}</p>
     <p>{{ $livre->resume }}</p>
 </article>
 
