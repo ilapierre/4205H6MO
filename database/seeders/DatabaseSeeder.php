@@ -30,6 +30,8 @@ class DatabaseSeeder extends Seeder
             ->has(Livre::factory()->count(3))
             ->create();
 
+        Livre::factory()->refuse()->create();
+
         Membre::factory()
             ->count(10)
             ->has(Commentaire::factory()->count(2))

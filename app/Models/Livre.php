@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatutLivre;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,15 +26,9 @@ class Livre extends Model
     {
         return [
             'date_lecture' => 'date',
-            'statut' => 'string'
+            'statut' => StatutLivre::class
         ];
     }
-
-    const STATUTS = [
-        'propose'  => 'Proposé',
-        'approuve' => 'Approuvé',
-        'refuse'   => 'Refusé',
-    ];
 
     public function auteur(): BelongsTo
     {

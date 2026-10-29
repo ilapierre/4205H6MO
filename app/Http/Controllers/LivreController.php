@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatutLivre;
 use App\Http\Requests\EnregistrerLivreRequest;
 use App\Models\Livre;
 use Illuminate\Contracts\View\View;
@@ -37,7 +38,7 @@ class LivreController extends Controller
     {
         $livre = Livre::create([
             ...$request->validated(),
-            'statut' => 'propose',
+            'statut' => StatutLivre::PROPOSE,
         ]);
 
         return redirect()->route('livres.show', $livre)
