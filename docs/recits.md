@@ -30,7 +30,7 @@ Sur cette page, vous trouverai plusieurs objectifs de développement sous forme 
 - L'historique affiche chaque livre lu avec sa date de lecture, avec des options de filtre.
 - Un livre présent dans l'historique ne peut pas être soumis de nouveau comme proposition.
 
-7. Comme membre, je veux voir la fiche détaillée d'un livre (résumé, auteur, genre) afin de faire un choix de vote éclairé.
+7. **COMPLET** Comme membre, je veux voir la fiche détaillée d'un livre (résumé, auteur, genre) afin de faire un choix de vote éclairé.
 - La fiche affiche au minimum le synopsis, l'auteur et le genre du livre.
 - La fiche d'un livre est accessible en cliquant sur son titre depuis la liste de vote.
 
