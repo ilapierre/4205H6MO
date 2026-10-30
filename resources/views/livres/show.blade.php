@@ -1,6 +1,11 @@
+@extends('layouts.app')
+
+@section('title', $livre->titre)
+
+@section('content')
 @if (session('status')) <p>{{ session('status') }}</p> @endif
 
-<p><a href="{{ route('livres.index') }}">Retour aux livres</a></p>
+<p><a href="{{ route('livres.index') }}">{{ __('interface.back_to_books') }}</a></p>
 
 <article>
     @if ($livre->image_path)
@@ -8,15 +13,16 @@
              alt="{{ $livre->titre }}">
     @endif
     <h1>{{ $livre->titre }}</h1>
-    <p>Par {{ $livre->auteur->nom }}</p>
-    <p>Genre: {{ $livre->genre }}</p>
-    <p>Statut: {{ $livre->statut->value }}</p>
+    <p>{{ __('interface.by', ['name' => $livre->auteur->nom]) }}</p>
+    <p>{{ __('interface.genre', ['genre' => $livre->genre]) }}</p>
+    <p>{{ __('interface.status', ['status' => $livre->statut->value]) }}</p>
     <p>{{ $livre->resume }}</p>
 </article>
 
-<p><a href="{{ route('livres.edit', $livre) }}">Modifier</a></p>
+<p><a href="{{ route('livres.edit', $livre) }}">{{ __('interface.edit') }}</a></p>
 <form method="post" action="{{ route('livres.destroy', $livre) }}">
     @csrf
     @method('DELETE')
-    <button type="submit">Supprimer</button>
+    <button type="submit">{{ __('interface.delete') }}</button>
 </form>
+@endsection

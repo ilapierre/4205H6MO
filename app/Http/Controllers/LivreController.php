@@ -60,7 +60,7 @@ class LivreController extends Controller
         }
 
         return redirect()->route('livres.show', $livre)
-            ->with('status', 'Livre créé.');
+            ->with('status', __('interface.book_created'));
     }
 
     /**
@@ -111,7 +111,7 @@ class LivreController extends Controller
         }
 
         return redirect()->route('livres.show', $livre)
-            ->with('status', 'Livre modifié.');
+            ->with('status', __('interface.book_updated'));
     }
 
     /**
@@ -128,7 +128,7 @@ class LivreController extends Controller
         }
 
         return redirect()->route('livres.edit', $livre)
-            ->with('status', 'Image supprimée.');
+            ->with('status', __('interface.image_deleted'));
     }
 
     /**
@@ -145,6 +145,6 @@ class LivreController extends Controller
         }
 
         return redirect()->route('livres.index')
-            ->with('status', 'Livre supprimé.');
+            ->with('status', __('interface.book_deleted'));
     }
 }
