@@ -5,7 +5,7 @@
 @section('content')
 @if (session('status')) <p>{{ session('status') }}</p> @endif
 
-<h1>{{ __('interface.edit_book') }}</h1>
+<h2>{{ __('interface.edit_book') }}</h2>
 <form method="post" action="{{ route('livres.update', $livre) }}" enctype="multipart/form-data">
     @method('PATCH')
     @include('livres._form')

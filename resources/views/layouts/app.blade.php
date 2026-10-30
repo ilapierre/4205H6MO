@@ -8,18 +8,24 @@
     @stack('scripts')
 </head>
 <body>
-    <form method="post" action="{{ route('locale.update') }}">
-        @csrf
-        <label for="locale">{{ __('interface.language') }}</label>
-        <select id="locale" name="locale">
-            <option value="fr" @selected(app()->getLocale() === 'fr')>Français</option>
-            <option value="en" @selected(app()->getLocale() === 'en')>English</option>
-        </select>
-        <button type="submit">{{ __('interface.apply') }}</button>
-    </form>
+    <header>
+        <h1><a href="{{ route('livres.index') }}">Bookino</a></h1>
+    </header>
 
     <main>
         @yield('content')
     </main>
+
+    <footer>
+        <form method="post" action="{{ route('locale.update') }}">
+            @csrf
+            <label for="locale">{{ __('interface.language') }}</label>
+            <select id="locale" name="locale">
+                <option value="fr" @selected(app()->getLocale() === 'fr')>Français</option>
+                <option value="en" @selected(app()->getLocale() === 'en')>English</option>
+            </select>
+            <button type="submit">{{ __('interface.apply') }}</button>
+        </form>
+    </footer>
 </body>
 </html>

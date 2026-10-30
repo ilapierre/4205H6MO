@@ -12,7 +12,7 @@
         <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
              alt="{{ $livre->titre }}">
     @endif
-    <h1>{{ $livre->titre }}</h1>
+    <h2>{{ $livre->titre }}</h2>
     <p>{{ __('interface.by', ['name' => $livre->auteur->nom]) }}</p>
     <p>{{ __('interface.genre', ['genre' => $livre->genre]) }}</p>
     <p>{{ __('interface.status', ['status' => $livre->statut->value]) }}</p>

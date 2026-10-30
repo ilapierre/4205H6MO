@@ -15,11 +15,11 @@
 <p id="search-status" role="status" aria-live="polite"></p>
 <ul id="search-results"></ul>
 
-<h1>{{ __('interface.books') }}</h1>
+<h2>{{ __('interface.books') }}</h2>
 
 @forelse ($livres as $livre)
     <article>
-        <h2><a href="{{ route('livres.show', $livre) }}">{{ $livre->titre }}</a></h2>
+        <h3><a href="{{ route('livres.show', $livre) }}">{{ $livre->titre }}</a></h3>
     </article>
 @empty
     <p>{{ __('interface.no_books') }}</p>
