@@ -3,3 +3,10 @@
     @method('PATCH')
     @include('livres._form')
 </form>
+
+@if ($livre->image_path)
+    <form id="supprimer-image" method="post" action="{{ route('livres.image.destroy', $livre) }}">
+        @csrf
+        @method('DELETE')
+    </form>
+@endif

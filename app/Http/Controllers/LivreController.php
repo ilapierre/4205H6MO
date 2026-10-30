@@ -115,6 +115,23 @@ class LivreController extends Controller
     }
 
     /**
+     * Remove only the image of the specified resource.
+     */
+    public function destroyImage(Livre $livre): RedirectResponse
+    {
+        $imagePath = $livre->image_path;
+
+        $livre->update(['image_path' => null]);
+
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        return redirect()->route('livres.edit', $livre)
+            ->with('status', 'Image supprimée.');
+    }
+
+    /**
      * Remove the specified resource from storage.
      */
     public function destroy(Livre $livre): RedirectResponse

@@ -16,8 +16,17 @@
 @error('auteur_id') <p>{{ $message }}</p> @enderror
 
 <label for="image">Couverture</label>
-<input id="image" name="image" type="file"
-    accept="image/jpeg,image/png,image/webp">
+@if ($livre?->image_path)
+    <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
+         alt="{{ $livre->titre }}">
+@endif
+<div>
+    <input id="image" name="image" type="file"
+        accept="image/jpeg,image/png,image/webp">
+    @if ($livre?->image_path)
+        <button type="submit" form="supprimer-image" title="Supprimer l'image">🗑</button>
+    @endif
+</div>
 @error('image') <p>{{ $message }}</p> @enderror
 
 <button type="submit">Enregistrer</button>
