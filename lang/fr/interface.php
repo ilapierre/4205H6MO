@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'language' => 'Langue',
+    'apply' => 'Appliquer',
     'books' => 'Livres publiés',
     'no_books' => 'Aucun livre publié.',
     'create_book' => 'Ajouter un livre',

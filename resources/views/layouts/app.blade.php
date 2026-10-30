@@ -10,12 +10,12 @@
 <body>
     <form method="post" action="{{ route('locale.update') }}">
         @csrf
-        <label for="locale">Langue</label>
+        <label for="locale">{{ __('interface.language') }}</label>
         <select id="locale" name="locale">
             <option value="fr" @selected(app()->getLocale() === 'fr')>Français</option>
             <option value="en" @selected(app()->getLocale() === 'en')>English</option>
         </select>
-        <button type="submit">Appliquer</button>
+        <button type="submit">{{ __('interface.apply') }}</button>
     </form>
 
     <main>
