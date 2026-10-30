@@ -9,3 +9,31 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+body {
+    font: 1rem/1.5 arial, sans-serif;
+    color: #223;
+}
+
+main {
+    padding: 1rem;
+}
+
+livre {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+img {
+    max-width: 150px;
+}
+
+a {
+    color: #075d89;
+}
