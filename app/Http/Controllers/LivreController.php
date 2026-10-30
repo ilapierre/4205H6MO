@@ -50,6 +50,7 @@ class LivreController extends Controller
                 ...$data,
                 'image_path' => $path,
                 'auteur_id' => $auteur->id,
+                'statut' => StatutLivre::PROPOSE,
             ]);
         } catch (Throwable $exception) {
             if ($path) {
@@ -57,11 +58,6 @@ class LivreController extends Controller
             }
             throw $exception;
         }
-
-        $livre = Livre::create([
-            ...$request->validated(),
-            'statut' => StatutLivre::PROPOSE,
-        ]);
 
         return redirect()->route('livres.show', $livre)
             ->with('status', 'Livre créé.');
@@ -123,9 +119,11 @@ class LivreController extends Controller
      */
     public function destroy(Livre $livre): RedirectResponse
     {
+        $imagePath = $livre->image_path;
+
         $livre->delete();
 
-        if ($imagePath = $livre->image_path) {
+        if ($imagePath) {
             Storage::disk('public')->delete($imagePath);
         }
 

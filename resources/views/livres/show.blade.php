@@ -5,7 +5,7 @@
 <article>
     @if ($livre->image_path)
         <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
-             alt="{{ $livre->title }}">
+             alt="{{ $livre->titre }}">
     @endif
     <h1>{{ $livre->titre }}</h1>
     <p>Par {{ $livre->auteur->nom }}</p>
