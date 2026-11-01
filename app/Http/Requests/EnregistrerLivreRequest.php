@@ -27,6 +27,7 @@ class EnregistrerLivreRequest extends FormRequest
             "resume" => ["nullable", "string", "max:255"],
             "genre" => ["required", "string", "max:50"],
             "auteur_id" => ["required", "integer"],
+            "image" => ["nullable", "image", 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }
