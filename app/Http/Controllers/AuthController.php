@@ -29,7 +29,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('articles.index'));
+        return redirect()->intended(route('livres.index'));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -38,6 +38,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('articles.index');
+        return redirect()->route('livres.index');
     }
 }
