@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// FIX: Champ est maintenant remplacé par role
+// FIX: 'est_admin' est maintenant remplacé par role
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */

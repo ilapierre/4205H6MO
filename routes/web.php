@@ -1,12 +1,19 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CompteController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\LivreController;
 use App\Http\Controllers\RechercheLivreController;
+use App\Http\Middleware\EnsureManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
+
+Route::middleware(['auth', EnsureManager::class])->group(function () {
+    Route::get('/administration', fn () => 'Administration')
+        ->name('admin.index');
+});
 
 Route::get('/inscription', [InscriptionController::class, 'create'])
     ->middleware('guest')->name('register');
@@ -41,6 +48,6 @@ Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
 
 Route::resource('livres', LivreController::class);
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [LivreController::class, 'index'])->name('home');
+
+Route::get('/compte', [CompteController::class, 'show'])->middleware('auth')->name('account.show');
