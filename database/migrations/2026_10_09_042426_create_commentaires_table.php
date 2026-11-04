@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('commentaires', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('membre_id')
-                ->constrained('membres')
+            $table->foreignId('user_id')
+                ->constrained('users')
                 ->cascadeOnDelete();
             $table->foreignId('livre_id')
                 ->constrained('livres')

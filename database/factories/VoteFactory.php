@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Livre;
-use App\Models\Membre;
+use App\Models\User;
 use App\Models\Vote;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -20,7 +20,7 @@ class VoteFactory extends Factory
     public function definition(): array
     {
         return [
-            'membre_id' => Membre::factory(),
+            'user_id' => User::factory(),
             'livre_id' => Livre::factory(),
             'date_vote' => now(),
         ];

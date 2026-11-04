@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('livre_id')
                 ->constrained('livres')
                 ->cascadeOnDelete();
-            $table->foreignId('admin_id')->constrained('membres');
+            $table->foreignId('admin_id')->constrained('users');
             $table->dateTime('date_retrait')->useCurrent();
             $table->string('raison');
             $table->timestamps();

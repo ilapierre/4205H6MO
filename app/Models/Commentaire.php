@@ -13,7 +13,7 @@ class Commentaire extends Model
     protected $table = 'commentaires';
 
     protected $fillable = [
-        'membre_id',
+        'user_id',
         'livre_id',
         'contenu',
         'est_divulgation',
@@ -24,9 +24,9 @@ class Commentaire extends Model
         return ['est_divulgation' => 'boolean'];
     }
 
-    public function membre(): BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(Membre::class);
+        return $this->belongsTo(User::class);
     }
 
     public function livre(): BelongsTo

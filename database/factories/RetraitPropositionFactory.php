@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Livre;
-use App\Models\Membre;
 use App\Models\RetraitProposition;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -21,7 +21,7 @@ class RetraitPropositionFactory extends Factory
     {
         return [
             'livre_id' => Livre::factory(),
-            'admin_id' => Membre::factory()->admin(),
+            'admin_id' => User::factory()->admin(),
             'date_retrait' => now(),
             'raison' => fake()->sentence(),
         ];
