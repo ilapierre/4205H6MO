@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// FIX: 'est_admin' est maintenant remplacé par role
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -28,7 +27,6 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'est_admin',
     ];
 
     /**
@@ -51,7 +49,6 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'est_admin' => 'boolean',
         ];
     }
 
