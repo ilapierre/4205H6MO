@@ -5,14 +5,14 @@ use App\Http\Controllers\CompteController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\LivreController;
 use App\Http\Controllers\RechercheLivreController;
+use App\Http\Controllers\AdminController;
 use App\Http\Middleware\EnsureManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 Route::middleware(['auth', EnsureManager::class])->group(function () {
-    Route::get('/administration', fn () => 'Administration')
-        ->name('admin.index');
+    Route::get('/administration', [AdminController::class, 'index'])->name('admin.index');
 });
 
 Route::get('/inscription', [InscriptionController::class, 'create'])
