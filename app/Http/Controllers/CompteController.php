@@ -12,6 +12,7 @@ class CompteController extends Controller
         return view('account.show', [
             'user' => $request->user(),
             'commentaires' => $request->user()->commentaires()->latest()->get(),
+            'livres' => $request->user()->livres()->latest()->get()
         ]);
     }
 }
