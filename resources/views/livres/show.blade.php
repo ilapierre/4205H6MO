@@ -19,10 +19,15 @@
     <p>{{ $livre->resume }}</p>
 </article>
 
-<p><a href="{{ route('livres.edit', $livre) }}">{{ __('interface.edit') }}</a></p>
-<form method="post" action="{{ route('livres.destroy', $livre) }}">
-    @csrf
-    @method('DELETE')
-    <button type="submit">{{ __('interface.delete') }}</button>
-</form>
+@can('update', $livre)
+    <p><a href="{{ route('livres.edit', $livre) }}">{{ __('interface.edit') }}</a></p>
+@endcan
+
+@can('delete', $livre)
+    <form method="post" action="{{ route('livres.destroy', $livre) }}">
+        @csrf
+        @method('DELETE')
+        <button type="submit">{{ __('interface.delete') }}</button>
+    </form>
+@endcan
 @endsection

@@ -8,6 +8,23 @@
     @stack('scripts')
 </head>
 <body>
+    @auth
+        <form method="post" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Se déconnecter</button>
+        </form>
+        <a href="{{ route('account.show') }}">
+            <button>Mon compte</button>
+        </a>
+    @else
+        <a href="{{ route('login') }}">Connexion</a>
+        <a href="{{ route('register') }}">Inscription</a>
+    @endauth
+
+    @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
+        <a href="{{ route('admin.index') }}">Administration</a>
+    @endif
+
     <header>
         <h1><a href="{{ route('livres.index') }}">Bookino</a></h1>
     </header>

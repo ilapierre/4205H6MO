@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('votes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('membre_id')
-                ->constrained('membres')
+            $table->foreignId('user_id')
+                ->constrained('users')
                 ->cascadeOnDelete();
             $table->foreignId('livre_id')
                 ->constrained('livres')
                 ->cascadeOnDelete();
             $table->dateTime('date_vote')->useCurrent();
-            $table->unique(['membre_id', 'livre_id']);
+            $table->unique(['user_id', 'livre_id']);
             $table->timestamps();
         });
     }

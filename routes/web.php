@@ -1,10 +1,34 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CompteController;
+use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\LivreController;
 use App\Http\Controllers\RechercheLivreController;
+use App\Http\Controllers\AdminController;
+use App\Http\Middleware\EnsureManager;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
+
+Route::middleware(['auth', EnsureManager::class])->group(function () {
+    Route::get('/administration', [AdminController::class, 'index'])->name('admin.index');
+});
+
+Route::get('/inscription', [InscriptionController::class, 'create'])
+    ->middleware('guest')->name('register');
+
+Route::post('/inscription', [InscriptionController::class, 'store'])
+    ->middleware('guest')->name('register.store');
+
+Route::get('/connexion', [AuthController::class, 'create'])
+    ->middleware('guest')->name('login');
+
+Route::post('/connexion', [AuthController::class, 'login'])
+    ->middleware(['guest', 'throttle:6,1'])->name('login.store');
+
+Route::post('/deconnexion', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
 
 Route::get('/recherche/livres', RechercheLivreController::class)
     ->name('recherche.livres');
@@ -20,10 +44,11 @@ Route::post('/langue', function (Request $request) {
 })->name('locale.update');
 
 Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
-    ->name('livres.image.destroy');
+    ->middleware('auth')->name('livres.image.destroy');
 
-Route::resource('livres', LivreController::class);
+Route::resource('livres', LivreController::class)
+    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [LivreController::class, 'index'])->name('home');
+
+Route::get('/compte', [CompteController::class, 'show'])->middleware('auth')->name('account.show');

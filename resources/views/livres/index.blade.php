@@ -25,7 +25,9 @@
     <p>{{ __('interface.no_books') }}</p>
 @endforelse
 
-<br><p><a href="{{ route('livres.create') }}">{{ __('interface.create_book') }}</a></p>
+@auth
+    <br><p><a href="{{ route('livres.create') }}">{{ __('interface.create_book') }}</a></p>
+@endauth
 
 {{ $livres->links() }}
 @endsection

@@ -13,7 +13,7 @@ class Vote extends Model
     protected $table = 'votes';
 
     protected $fillable = [
-        'membre_id',
+        'user_id',
         'livre_id',
         'date_vote',
     ];
@@ -23,9 +23,9 @@ class Vote extends Model
         return ['date_vote' => 'datetime'];
     }
 
-    public function membre(): BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(Membre::class);
+        return $this->belongsTo(User::class);
     }
 
     public function livre(): BelongsTo
