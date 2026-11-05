@@ -8,6 +8,7 @@ use App\Models\Livre;
 use App\Models\Auteur;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
@@ -50,6 +51,7 @@ class LivreController extends Controller
                 ...$data,
                 'image_path' => $path,
                 'auteur_id' => $auteur->id,
+                'user_id' => $request->user()->id,
                 'statut' => StatutLivre::PROPOSE,
             ]);
         } catch (Throwable $exception) {
@@ -82,6 +84,8 @@ class LivreController extends Controller
      */
     public function edit(Livre $livre): View
     {
+        Gate::authorize('update', $livre);
+
         return view('livres.edit', compact('livre'));
     }
 
@@ -90,6 +94,8 @@ class LivreController extends Controller
      */
     public function update(EnregistrerLivreRequest $request, Livre $livre): RedirectResponse
     {
+        Gate::authorize('update', $livre);
+
         $data = $request->safe()->except('image');
         $newPath = $request->file('image')?->store('livres', 'public');
         $oldPath = $livre->image_path;
@@ -119,6 +125,8 @@ class LivreController extends Controller
      */
     public function destroyImage(Livre $livre): RedirectResponse
     {
+        Gate::authorize('update', $livre);
+
         $imagePath = $livre->image_path;
 
         $livre->update(['image_path' => null]);
@@ -136,6 +144,8 @@ class LivreController extends Controller
      */
     public function destroy(Livre $livre): RedirectResponse
     {
+        Gate::authorize('delete', $livre);
+
         $imagePath = $livre->image_path;
 
         $livre->delete();

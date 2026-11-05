@@ -44,9 +44,10 @@ Route::post('/langue', function (Request $request) {
 })->name('locale.update');
 
 Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
-    ->name('livres.image.destroy');
+    ->middleware('auth')->name('livres.image.destroy');
 
-Route::resource('livres', LivreController::class);
+Route::resource('livres', LivreController::class)
+    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
 
 Route::get('/', [LivreController::class, 'index'])->name('home');
 

@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\StatutLivre;
 use App\Models\Auteur;
 use App\Models\Livre;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,6 +25,7 @@ class LivreFactory extends Factory
             'resume' => fake()->paragraph(),
             'genre' => fake()->word(),
             'auteur_id' => Auteur::factory(),
+            'user_id' => User::factory(),
             'statut' => StatutLivre::PROPOSE,
         ];
     }
