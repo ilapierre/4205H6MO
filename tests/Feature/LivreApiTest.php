@@ -1,0 +1,157 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Auteur;
+use App\Models\Livre;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
+
+class LivreApiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_la_liste_exclut_les_livres_lus(): void
+    {
+        Livre::factory()->create(['titre' => 'Livre public']);
+        Livre::factory()->lu()->create(['titre' => 'Livre lu']);
+
+        $this->getJson('/api/livres')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.titre', 'Livre public')
+            ->assertJsonStructure(['links', 'meta']);
+    }
+
+    public function test_un_livre_absent_retourne_404(): void
+    {
+        $this->getJson('/api/livres/999')
+            ->assertNotFound();
+    }
+
+    public function test_un_visiteur_ne_peut_pas_modifier_un_livre(): void
+    {
+        $livre = Livre::factory()->create();
+
+        $this->patchJson("/api/livres/{$livre->id}", [
+            'titre' => 'Tentative',
+        ])->assertUnauthorized();
+
+        $this->assertDatabaseHas('livres', [
+            'id' => $livre->id,
+            'titre' => $livre->titre,
+        ]);
+    }
+
+    public function test_le_proprietaire_peut_modifier_son_livre(): void
+    {
+        $user = User::factory()->create();
+        $livre = Livre::factory()->for($user)->create();
+
+        Sanctum::actingAs($user);
+
+        $this->patchJson("/api/livres/{$livre->id}", [
+            'titre' => 'Titre modifié',
+        ])->assertOk()->assertJsonPath('data.titre', 'Titre modifié');
+
+        $this->assertDatabaseHas('livres', [
+            'id' => $livre->id,
+            'titre' => 'Titre modifié',
+        ]);
+    }
+
+    public function test_un_autre_compte_ne_peut_pas_modifier_le_livre(): void
+    {
+        $livre = Livre::factory()->create();
+        $other = User::factory()->create();
+
+        Sanctum::actingAs($other);
+
+        $this->patchJson("/api/livres/{$livre->id}", [
+            'titre' => 'Tentative',
+        ])->assertForbidden();
+
+        $this->assertDatabaseHas('livres', [
+            'id' => $livre->id,
+            'titre' => $livre->titre,
+        ]);
+    }
+
+    public function test_la_creation_utilise_le_compte_connecte(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $other = User::factory()->create();
+        $auteur = Auteur::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/livres', [
+            'titre' => 'Créé par API',
+            'genre' => 'Roman',
+            'auteur_id' => $auteur->id,
+            'user_id' => $other->id,
+        ])->assertStatus(201)
+          ->assertJsonPath('data.titre', 'Créé par API');
+
+        $this->assertDatabaseHas('livres', [
+            'titre' => 'Créé par API',
+            'user_id' => $user->id,
+        ]);
+    }
+
+    public function test_la_creation_accepte_une_image(): void
+    {
+        Storage::fake('public');
+
+        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $auteur = Auteur::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        $this->post('/api/livres', [
+            'titre' => 'Livre illustré',
+            'genre' => 'Roman',
+            'auteur_id' => $auteur->id,
+            'image' => UploadedFile::fake()->image('photo.png'),
+        ], ['Accept' => 'application/json'])->assertStatus(201);
+
+        $livre = Livre::firstOrFail();
+
+        $this->assertNotNull($livre->image_path);
+        Storage::disk('public')->assertExists($livre->image_path);
+    }
+
+    public function test_le_proprietaire_peut_supprimer_son_livre(): void
+    {
+        $user = User::factory()->create();
+        $livre = Livre::factory()->for($user)->create();
+
+        Sanctum::actingAs($user);
+
+        $this->deleteJson("/api/livres/{$livre->id}")
+            ->assertNoContent();
+
+        $this->assertDatabaseMissing('livres', ['id' => $livre->id]);
+    }
+
+    public function test_une_creation_invalide_retourne_422(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $auteur = Auteur::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/livres', [
+            'titre' => '',
+            'genre' => 'Roman',
+            'auteur_id' => $auteur->id,
+        ])->assertStatus(422)
+          ->assertJsonValidationErrors('titre');
+
+        $this->assertDatabaseCount('livres', 0);
+    }
+}

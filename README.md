@@ -111,5 +111,41 @@ Les logs de l'application contiennent davantage d'informations sur les problème
 docker compose logs -f
 ```
 
+### API
+Bookino expose une API HTTP/JSON. Les lectures sont publiques; les écritures demandent un jeton Bearer obtenu avec `POST /api/login` (Sanctum). Chaque requête doit envoyer `Accept: application/json`.
+
+| Méthode et chemin | Paramètres | Accès | Réponses |
+|---|---|---|---|
+| `GET /api/livres` | `page` facultatif | Public, livres non lus | 200, avec `data`, `links` et `meta` |
+| `GET /api/livres/{livre}` | Identifiant dans l'URL | Public, livre non lu | 200 ou 404 |
+| `POST /api/livres` | `titre`, `genre`, `auteur_id`; `resume` et `image` facultatifs | Sanctum et permission de création | 201, 401, 403, 422 ou 429 |
+| `PATCH /api/livres/{livre}` | Identifiant dans l'URL; seuls les champs à modifier | Sanctum et propriétaire du livre | 200, 401, 403, 404, 422 ou 429 |
+| `DELETE /api/livres/{livre}` | Identifiant dans l'URL | Sanctum et propriétaire du livre | 204, 401, 403, 404 ou 429 |
+| `POST /api/login` | `email`, `password` | Public | 200 avec `token`, 422 ou 429 |
+| `POST /api/logout` | Aucun | Sanctum (jeton à révoquer) | 204 ou 401 |
+
+Exemple de réponse pour `GET /api/livres/1` (200):
+```json
+{
+    "data": {
+        "id": 1,
+        "titre": "Le Petit Prince",
+        "resume": "Un pilote rencontre un petit prince.",
+        "genre": "Conte",
+        "statut": "propose",
+        "date_lecture": null,
+        "image_url": null,
+        "auteur": {
+            "id": 1,
+            "nom": "Antoine de Saint-Exupéry"
+        },
+        "user": {
+            "id": 1,
+            "name": "Camille"
+        }
+    }
+}
+```
+
 ### Récits
 Voir les [récits utilisateurs](docs/recits.md) pour les objectifs de développement.

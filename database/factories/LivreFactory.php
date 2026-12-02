@@ -30,6 +30,11 @@ class LivreFactory extends Factory
         ];
     }
 
+    public function lu(): static
+    {
+        return $this->state(fn () => ['statut' => StatutLivre::LU]);
+    }
+
     public function refuse(): static
     {
         return $this->state(fn () => ['statut' => StatutLivre::REFUSE]);
