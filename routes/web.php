@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\HistoriqueController;
 use App\Http\Controllers\InscriptionController;
@@ -47,6 +48,15 @@ Route::post('/langue', function (Request $request) {
 
 Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
     ->middleware('auth')->name('livres.image.destroy');
+
+Route::get('/livres/{livre}/commentaires/create', [CommentaireController::class, 'create'])
+    ->middleware('auth')->name('commentaires.create');
+
+Route::post('/livres/{livre}/commentaires', [CommentaireController::class, 'store'])
+    ->middleware('auth')->name('commentaires.store');
+
+Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
+    ->middleware('auth')->name('commentaires.destroy');
 
 Route::post('/livres/{livre}/vote', [VoteController::class, 'store'])
     ->middleware('auth')->name('livres.vote.store');

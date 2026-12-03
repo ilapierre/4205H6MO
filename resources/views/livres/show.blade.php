@@ -19,6 +19,30 @@
     <p>{{ $livre->resume }}</p>
 </article>
 
+<section>
+    <h2>{{ __('interface.comments') }}</h2>
+
+    @auth
+        <p><a href="{{ route('commentaires.create', $livre) }}">{{ __('interface.add_comment') }}</a></p>
+    @endauth
+
+    @forelse ($livre->commentaires as $commentaire)
+        <article>
+            <p>{{ $commentaire->contenu }}</p>
+            <small>{{ $commentaire->user->name }}, {{ $commentaire->created_at }}</small>
+            @can('delete', $commentaire)
+                <form method="post" action="{{ route('commentaires.destroy', $commentaire) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">{{ __('interface.delete_comment') }}</button>
+                </form>
+            @endcan
+        </article>
+    @empty
+        <p>{{ __('interface.no_comments') }}</p>
+    @endforelse
+</section>
+
 @auth
     <form method="post" action="{{ route('livres.vote.store', $livre) }}">
         @csrf

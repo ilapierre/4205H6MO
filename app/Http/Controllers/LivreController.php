@@ -75,7 +75,7 @@ class LivreController extends Controller
         abort_if($livre->created_at === null, 404);
 
         return view('livres.show', [
-            'livre' => $livre->load('auteur'),
+            'livre' => $livre->load('auteur', 'commentaires.user'),
         ]);
     }
 

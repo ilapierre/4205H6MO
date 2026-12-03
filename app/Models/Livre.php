@@ -43,6 +43,11 @@ class Livre extends Model
         return $this->belongsTo(Auteur::class);
     }
 
+    public function commentaires(): HasMany
+    {
+        return $this->hasMany(Commentaire::class);
+    }
+
     public function votes(): HasMany
     {
         return $this->hasMany(Vote::class);
