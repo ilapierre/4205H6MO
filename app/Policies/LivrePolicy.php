@@ -9,7 +9,7 @@ class LivrePolicy
 {
     public function create(User $user): bool
     {
-        return in_array($user->role, [User::ROLE_MEMBER, User::ROLE_MANAGER], true);
+        return $user->role === User::ROLE_MANAGER;
     }
 
     public function voter(User $user, Livre $livre): bool

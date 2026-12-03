@@ -33,6 +33,8 @@ class LivreController extends Controller
      */
     public function create(): View
     {
+        Gate::authorize('create', Livre::class);
+
         return view('livres.create');
     }
 
@@ -41,6 +43,8 @@ class LivreController extends Controller
      */
     public function store(EnregistrerLivreRequest $request): RedirectResponse
     {
+        Gate::authorize('create', Livre::class);
+
         $auteur = Auteur::query()->firstOrFail();
 
         $data = $request->safe()->except('image');

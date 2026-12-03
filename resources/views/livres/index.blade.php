@@ -25,9 +25,9 @@
     <p>{{ __('interface.no_books') }}</p>
 @endforelse
 
-@auth
+@can('create', \App\Models\Livre::class)
     <br><p><a href="{{ route('livres.create') }}">{{ __('interface.create_book') }}</a></p>
-@endauth
+@endcan
 
 {{ $livres->links() }}
 @endsection
