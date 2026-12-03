@@ -11,6 +11,7 @@ return [
     'no_comments' => 'Aucun commentaire.',
     'comment' => 'Commentaire',
     'add_comment' => 'Ajouter un commentaire',
+    'spoiler' => 'Commentaire contient une divulgation',
     'delete_comment' => 'Supprimer ce commentaire',
     'comment_created' => 'Commentaire ajouté.',
     'comment_deleted' => 'Commentaire supprimé.',

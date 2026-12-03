@@ -24,6 +24,7 @@ class EnregistrerCommentaireRequest extends FormRequest
     {
         return [
             'contenu' => ['required', 'string', 'min:3', 'max:1000'],
+            'est_divulgation' => ['boolean'],
         ];
     }
 }

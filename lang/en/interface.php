@@ -11,6 +11,7 @@ return [
     'no_comments' => 'No comments.',
     'comment' => 'Comment',
     'add_comment' => 'Add a comment',
+    'spoiler' => 'Comment contains a spoiler',
     'delete_comment' => 'Delete this comment',
     'comment_created' => 'Comment added.',
     'comment_deleted' => 'Comment deleted.',
