@@ -28,6 +28,6 @@ class LivrePolicy
 
     public function delete(User $user, Livre $livre): bool
     {
-        return $this->update($user, $livre);
+        return $user->role === User::ROLE_MANAGER;
     }
 }
