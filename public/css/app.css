@@ -47,6 +47,14 @@ footer form { display: flex; align-items: center; gap: 0.5rem; }
 nav svg { width: 1.25rem; }
 nav > div:first-child { display: none; }
 
+/*
+Filtre de divulgation pour les commentaires
+
+NOTE: Conditions pour les classes: https://laravel.com/php/docs/12.x/blade#conditional-classes
+*/
+.divulgation { filter: blur(6px); }
+.divulgation:hover { filter: none; }
+
 @media (max-width: 480px) {
     img { max-width: 100%; }
 }

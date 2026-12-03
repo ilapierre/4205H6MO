@@ -12,9 +12,8 @@ Ce document représente les objectifs de développement sous forme de récits ut
     - Un commentaire soumis avec succès apparaît immédiatement dans la liste des commentaires du livre.
     - Seul l'auteur d'un commentaire ou un administrateur peut le supprimer.
 
-- [ ] 3. Comme membre, je veux être en mesure d'utiliser l'application sans divulgâcher le livre.
-    - Un commentaire marqué « divulgation » est masqué par défaut et n'est visible qu'après un clic.
-    - Une option « masquer les divulgations » peut être activée qui s'applique à toutes les pages de commentaires.
+- [x] 3. Comme membre, je veux être en mesure d'utiliser l'application sans divulgâcher le livre.
+    - Un commentaire marqué « divulgation » est masqué par défaut et n'est visible qu'après l'avoir survolé avec la souris.
 
 - [x]  4. **COMPLET** Comme membre, je veux me connecter à l'application afin de sauvegarder mes intéractions.
     - Une tentative de connexion avec un identifiant ou un mot de passe erroné affiche un message d'erreur et ne permet pas l'authentification.

@@ -28,7 +28,7 @@
 
     @forelse ($livre->commentaires as $commentaire)
         <article>
-            <p>{{ $commentaire->contenu }}</p>
+            <p @class(['divulgation' => $commentaire->est_divulgation])>{{ $commentaire->contenu }}</p>
             <small>{{ $commentaire->user->name }}, {{ $commentaire->created_at }}</small>
             @can('delete', $commentaire)
                 <form method="post" action="{{ route('commentaires.destroy', $commentaire) }}">
