@@ -19,6 +19,18 @@
     <p>{{ $livre->resume }}</p>
 </article>
 
+@auth
+    <form method="post" action="{{ route('livres.vote.store', $livre) }}">
+        @csrf
+        <button type="submit" @disabled(auth()->user()->cannot('voter', $livre))>{{ __('interface.vote') }}</button>
+        @if ($livre->votes()->where('user_id', auth()->id())->exists())
+            <span>{{ __('interface.vote_recorded') }}</span>
+        @elseif ($livre->date_lecture)
+            <span>{{ __('interface.book_already_voted') }}</span>
+        @endif
+    </form>
+@endauth
+
 @can('update', $livre)
     <p><a href="{{ route('livres.edit', $livre) }}">{{ __('interface.edit') }}</a></p>
 @endcan

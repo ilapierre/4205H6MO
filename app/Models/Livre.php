@@ -6,6 +6,7 @@ use App\Enums\StatutLivre;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Livre extends Model
 {
@@ -40,5 +41,10 @@ class Livre extends Model
     public function auteur(): BelongsTo
     {
         return $this->belongsTo(Auteur::class);
+    }
+
+    public function votes(): HasMany
+    {
+        return $this->hasMany(Vote::class);
     }
 }

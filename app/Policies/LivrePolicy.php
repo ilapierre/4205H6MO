@@ -12,6 +12,12 @@ class LivrePolicy
         return in_array($user->role, [User::ROLE_MEMBER, User::ROLE_MANAGER], true);
     }
 
+    public function voter(User $user, Livre $livre): bool
+    {
+        return $livre->date_lecture === null
+            && ! $livre->votes()->where('user_id', $user->id)->exists();
+    }
+
     public function update(User $user, Livre $livre): bool
     {
         return $livre->user_id === $user->id;

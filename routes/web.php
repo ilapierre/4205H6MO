@@ -6,6 +6,7 @@ use App\Http\Controllers\HistoriqueController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\LivreController;
 use App\Http\Controllers\RechercheLivreController;
+use App\Http\Controllers\VoteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Middleware\EnsureManager;
 use Illuminate\Http\Request;
@@ -46,6 +47,9 @@ Route::post('/langue', function (Request $request) {
 
 Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
     ->middleware('auth')->name('livres.image.destroy');
+
+Route::post('/livres/{livre}/vote', [VoteController::class, 'store'])
+    ->middleware('auth')->name('livres.vote.store');
 
 Route::resource('livres', LivreController::class)
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
