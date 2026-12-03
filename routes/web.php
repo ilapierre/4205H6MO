@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompteController;
+use App\Http\Controllers\HistoriqueController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\LivreController;
 use App\Http\Controllers\RechercheLivreController;
@@ -48,6 +49,8 @@ Route::delete('/livres/{livre}/image', [LivreController::class, 'destroyImage'])
 
 Route::resource('livres', LivreController::class)
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
+
+Route::get('/historique', [HistoriqueController::class, 'index'])->name('historique.index');
 
 Route::get('/', [LivreController::class, 'index'])->name('home');
 

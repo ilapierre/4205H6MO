@@ -5,6 +5,8 @@ return [
     'apply' => 'Appliquer',
     'books' => 'Livres publiés',
     'no_books' => 'Aucun livre publié.',
+    'history' => 'Historique',
+    'no_history' => "Aucun livre dans l'historique.",
     'create_book' => 'Ajouter un livre',
     'edit_book' => 'Modifier un livre',
     'back_to_books' => 'Retour aux livres',

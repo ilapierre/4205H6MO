@@ -5,6 +5,8 @@ return [
     'apply' => 'Apply',
     'books' => 'Published books',
     'no_books' => 'No published books.',
+    'history' => 'History',
+    'no_history' => 'No books in the history.',
     'create_book' => 'Add a book',
     'edit_book' => 'Edit a book',
     'back_to_books' => 'Back to books',

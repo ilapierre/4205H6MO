@@ -27,6 +27,7 @@
 
     <header>
         <h1><a href="{{ route('livres.index') }}">Bookino</a></h1>
+        <a href="{{ route('historique.index') }}">{{ __('interface.history') }}</a>
     </header>
 
     <main>
