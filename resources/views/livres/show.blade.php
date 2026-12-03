@@ -27,6 +27,8 @@
             <span>{{ __('interface.vote_recorded') }}</span>
         @elseif ($livre->date_lecture)
             <span>{{ __('interface.book_already_voted') }}</span>
+        @elseif (auth()->user()->cannot('voter', $livre))
+            <span>{{ __('interface.vote_already_this_month') }}</span>
         @endif
     </form>
 @endauth

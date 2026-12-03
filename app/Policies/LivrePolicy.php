@@ -15,7 +15,10 @@ class LivrePolicy
     public function voter(User $user, Livre $livre): bool
     {
         return $livre->date_lecture === null
-            && ! $livre->votes()->where('user_id', $user->id)->exists();
+            && ! $livre->votes()->where('user_id', $user->id)->exists()
+            && ! $user->votes()
+                ->whereBetween('date_vote', [now()->startOfMonth(), now()->endOfMonth()])
+                ->exists();
     }
 
     public function update(User $user, Livre $livre): bool

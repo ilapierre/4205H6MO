@@ -62,4 +62,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Commentaire::class);
     }
+
+    public function votes(): HasMany
+    {
+        return $this->hasMany(Vote::class);
+    }
 }

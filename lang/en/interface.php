@@ -10,6 +10,7 @@ return [
     'vote' => 'Vote',
     'vote_recorded' => 'Vote recorded.',
     'book_already_voted' => 'This book has already been voted on.',
+    'vote_already_this_month' => 'You have already voted this month.',
     'create_book' => 'Add a book',
     'edit_book' => 'Edit a book',
     'back_to_books' => 'Back to books',
