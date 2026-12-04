@@ -83,7 +83,7 @@ class LivreApiTest extends TestCase
 
     public function test_la_creation_utilise_le_compte_connecte(): void
     {
-        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
         $other = User::factory()->create();
         $auteur = Auteur::factory()->create();
 
@@ -103,11 +103,27 @@ class LivreApiTest extends TestCase
         ]);
     }
 
+    public function test_un_membre_ne_peut_pas_creer_un_livre(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $auteur = Auteur::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/livres', [
+            'titre' => 'Livre refusé',
+            'genre' => 'Roman',
+            'auteur_id' => $auteur->id,
+        ])->assertForbidden();
+
+        $this->assertDatabaseCount('livres', 0);
+    }
+
     public function test_la_creation_accepte_une_image(): void
     {
         Storage::fake('public');
 
-        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
         $auteur = Auteur::factory()->create();
 
         Sanctum::actingAs($user);
@@ -125,10 +141,10 @@ class LivreApiTest extends TestCase
         Storage::disk('public')->assertExists($livre->image_path);
     }
 
-    public function test_le_proprietaire_peut_supprimer_son_livre(): void
+    public function test_un_administrateur_peut_supprimer_un_livre(): void
     {
-        $user = User::factory()->create();
-        $livre = Livre::factory()->for($user)->create();
+        $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
+        $livre = Livre::factory()->create();
 
         Sanctum::actingAs($user);
 
@@ -140,7 +156,7 @@ class LivreApiTest extends TestCase
 
     public function test_une_creation_invalide_retourne_422(): void
     {
-        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
         $auteur = Auteur::factory()->create();
 
         Sanctum::actingAs($user);

@@ -18,7 +18,7 @@ class LivreImageTest extends TestCase
     {
         Storage::fake('public');
 
-        $user = User::factory()->create(['email_verified_at' => now()]);
+        $user = User::factory()->create(['email_verified_at' => now(), 'role' => User::ROLE_MANAGER]);
         $auteur = Auteur::factory()->create();
 
         $this->actingAs($user)->post(route('livres.store'), [
