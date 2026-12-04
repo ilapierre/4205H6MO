@@ -1,3 +1,8 @@
+---
+title: Récits
+nav_order: 7
+---
+
 ## Récits
 
 Ce document représente les objectifs de développement sous forme de récits utilisateurs.
