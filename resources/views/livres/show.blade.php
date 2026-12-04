@@ -16,7 +16,6 @@
         <h2>{{ $livre->titre }}</h2>
         <p>{{ __('interface.by', ['name' => $livre->auteur->nom]) }}</p>
         <p>{{ __('interface.genre', ['genre' => $livre->genre]) }}</p>
-        <p>{{ __('interface.status', ['status' => $livre->statut->value]) }}</p>
         <p>{{ $livre->resume }}</p>
 
         @auth

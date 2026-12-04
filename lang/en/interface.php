@@ -32,7 +32,6 @@ return [
     'back_to_books' => 'Back to books',
     'by' => 'By :name',
     'genre' => 'Genre: :genre',
-    'status' => 'Status: :status',
     'title' => 'Title',
     'summary' => 'Summary',
     'genre_label' => 'Genre',

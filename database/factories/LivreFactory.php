@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Enums\StatutLivre;
 use App\Models\Auteur;
 use App\Models\Livre;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -24,17 +23,11 @@ class LivreFactory extends Factory
             'resume' => fake()->paragraph(),
             'genre' => fake()->word(),
             'auteur_id' => Auteur::factory(),
-            'statut' => StatutLivre::PROPOSE,
         ];
     }
 
     public function lu(): static
     {
-        return $this->state(fn () => ['statut' => StatutLivre::LU]);
-    }
-
-    public function refuse(): static
-    {
-        return $this->state(fn () => ['statut' => StatutLivre::REFUSE]);
+        return $this->state(fn () => ['date_lecture' => now()]);
     }
 }

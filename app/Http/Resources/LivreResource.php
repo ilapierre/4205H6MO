@@ -15,7 +15,6 @@ class LivreResource extends JsonResource
             'titre' => $this->titre,
             'resume' => $this->resume,
             'genre' => $this->genre,
-            'statut' => $this->statut,
             'date_lecture' => $this->date_lecture?->toISOString(),
             'image_url' => $this->image_path
                 ? Storage::disk('public')->url($this->image_path)

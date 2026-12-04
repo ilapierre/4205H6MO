@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\StatutLivre;
 use App\Http\Requests\EnregistrerLivreRequest;
 use App\Models\Livre;
 use App\Models\Auteur;
@@ -21,7 +20,7 @@ class LivreController extends Controller
     {
         $livres = Livre::query()
             ->with('auteur:id,nom')
-            ->where('statut', '!=', StatutLivre::LU)
+            ->whereNull('date_lecture')
             ->latest('updated_at')
             ->paginate(10);
 
@@ -55,7 +54,6 @@ class LivreController extends Controller
                 ...$data,
                 'image_path' => $path,
                 'auteur_id' => $auteur->id,
-                'statut' => StatutLivre::PROPOSE,
             ]);
         } catch (Throwable $exception) {
             if ($path) {

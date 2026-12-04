@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\StatutLivre;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EnregistrerLivreApiRequest;
 use App\Http\Resources\LivreResource;
@@ -20,7 +19,7 @@ class LivreController extends Controller
     {
         $livres = Livre::query()
             ->with('auteur:id,nom')
-            ->where('statut', '!=', StatutLivre::LU)
+            ->whereNull('date_lecture')
             ->latest('updated_at')
             ->paginate(10);
 
@@ -39,7 +38,6 @@ class LivreController extends Controller
             $livre = Livre::create([
                 ...$data,
                 'image_path' => $path,
-                'statut' => StatutLivre::PROPOSE,
             ]);
         } catch (Throwable $exception) {
             if ($path) {
@@ -58,7 +56,7 @@ class LivreController extends Controller
      */
     public function show(Livre $livre): LivreResource
     {
-        abort_if($livre->statut === StatutLivre::LU, 404);
+        abort_if($livre->date_lecture !== null, 404);
 
         return new LivreResource($livre->load('auteur:id,nom'));
     }

@@ -32,7 +32,6 @@ return [
     'back_to_books' => 'Retour aux livres',
     'by' => 'Par :name',
     'genre' => 'Genre : :genre',
-    'status' => 'Statut : :status',
     'title' => 'Titre',
     'summary' => 'Résumé',
     'genre_label' => 'Genre',
