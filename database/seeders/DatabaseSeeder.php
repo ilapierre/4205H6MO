@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Auteur;
 use App\Models\Commentaire;
 use App\Models\Livre;
-use App\Models\RetraitProposition;
 use App\Models\User;
 use App\Models\Vote;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -20,9 +19,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::factory()->admin()->create([
-            'name' => 'Administrateur du club',
-            'email' => 'admin@example.test',
+        User::factory()->admin()->create([
+            'name' => 'Admin',
+            'email' => 'admin@test.com',
         ]);
 
         Auteur::factory()
@@ -38,7 +37,5 @@ class DatabaseSeeder extends Seeder
             ->create();
 
         Vote::factory()->count(10)->create();
-
-        RetraitProposition::factory()->create(['admin_id' => $admin->id]);
     }
 }

@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::dropIfExists('retraits_propositions');
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::create('retraits_propositions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('livre_id')
+                ->constrained('livres')
+                ->cascadeOnDelete();
+            $table->foreignId('admin_id')->constrained('users');
+            $table->dateTime('date_retrait')->useCurrent();
+            $table->string('raison');
+            $table->timestamps();
+        });
+    }
+};
