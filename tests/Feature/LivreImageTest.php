@@ -50,9 +50,9 @@ class LivreImageTest extends TestCase
         $livre = Livre::factory()->create(['image_path' => 'livres/couverture.png']);
         Vote::factory()->create(['livre_id' => $livre->id]);
 
-        $this->get(route('classement.index'))
+        $this->getJson('/api/classement')
             ->assertOk()
-            ->assertSee(Storage::disk('public')->url('livres/couverture.png'), false);
+            ->assertJsonPath('data.0.image_url', Storage::disk('public')->url('livres/couverture.png'));
     }
 
     public function test_livres_sans_image_sans_couverture(): void

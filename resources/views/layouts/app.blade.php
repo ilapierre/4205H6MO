@@ -12,7 +12,7 @@
         <h1><a href="{{ route('livres.index') }}">Bookino</a></h1>
         <nav class="barre">
             <a href="{{ route('livres.index') }}">{{ __('interface.books_link') }}</a>
-            <a href="{{ route('classement.index') }}">{{ __('interface.classement') }}</a>
+            <a href="{{ route('spa', ['path' => 'classement']) }}">{{ __('interface.classement') }}</a>
             <a href="{{ route('historique.index') }}">{{ __('interface.history') }}</a>
             @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
                 <a href="{{ route('admin.index') }}">Administration</a>

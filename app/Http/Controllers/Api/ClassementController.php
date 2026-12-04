@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
+use App\Http\Resources\ClassementResource;
 use App\Models\Livre;
-use Illuminate\Contracts\View\View;
 
 class ClassementController extends Controller
 {
-    public function index(): View
+    public function index()
     {
         /* NOTE: Pour la solution:
            * Supplément « Commandes courantes d'Eloquent »
@@ -26,6 +27,6 @@ class ClassementController extends Controller
             ->orderBy('titre', 'asc')
             ->paginate(10);
 
-        return view('classement.index', compact('livres'));
+        return ClassementResource::collection($livres);
     }
 }
