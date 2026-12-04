@@ -29,7 +29,6 @@ class CreationLivreTest extends TestCase
         $response->assertRedirect();
         $this->assertDatabaseHas('livres', [
             'titre' => 'Livre testé',
-            'user_id' => $user->id,
         ]);
     }
 
@@ -97,7 +96,6 @@ class CreationLivreTest extends TestCase
             'id' => $livre->id,
             'titre' => $livre->titre,
             'genre' => $livre->genre,
-            'user_id' => $livre->user_id,
         ]);
     }
 
@@ -108,6 +106,20 @@ class CreationLivreTest extends TestCase
         $this->get(route('livres.index'))
             ->assertOk()
             ->assertSee($livre->titre);
+    }
+
+    public function test_livres_liste_affiche_informations(): void
+    {
+        $livre = Livre::factory()->create([
+            'genre' => 'Science-fiction',
+            'resume' => 'Un resume complet.',
+        ]);
+
+        $this->get(route('livres.index'))
+            ->assertOk()
+            ->assertSee($livre->auteur->nom)
+            ->assertSee('Science-fiction')
+            ->assertSee('Un resume complet.');
     }
 
     public function test_une_personne_non_connectee_ne_peut_pas_creer_un_livre(): void

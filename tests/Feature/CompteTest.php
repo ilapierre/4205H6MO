@@ -15,24 +15,24 @@ class CompteTest extends TestCase
     public function test_compte_affiche_livres_votes(): void
     {
         $user = User::factory()->create();
-        $livre = Livre::factory()->create(['titre' => 'Livre']);
+        $livre = Livre::factory()->create(['titre' => 'Roman']);
         Vote::factory()->create(['user_id' => $user->id, 'livre_id' => $livre->id]);
 
         $this->actingAs($user)->get(route('account.show'))
             ->assertOk()
-            ->assertSee('Livre')
+            ->assertSee('Roman')
             ->assertSee(route('livres.show', $livre), false);
     }
 
     public function test_compte_exclut_votes_des_autres(): void
     {
         $user = User::factory()->create();
-        $livre = Livre::factory()->create(['titre' => 'Livre']);
+        $livre = Livre::factory()->create(['titre' => 'Roman']);
         Vote::factory()->create(['livre_id' => $livre->id]);
 
         $this->actingAs($user)->get(route('account.show'))
             ->assertOk()
-            ->assertDontSee('Livre');
+            ->assertDontSee('Roman');
     }
 
     public function test_compte_sans_votes(): void

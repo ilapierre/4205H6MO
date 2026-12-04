@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Auteur;
 use App\Models\Livre;
 use App\Models\User;
+use App\Models\Vote;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -33,5 +34,33 @@ class LivreImageTest extends TestCase
 
         $this->assertDatabaseHas('livres', ['id' => $livre->id]);
         Storage::disk('public')->assertExists($livre->image_path);
+    }
+
+    public function test_livres_liste_affiche_couverture(): void
+    {
+        Livre::factory()->create(['image_path' => 'livres/couverture.png']);
+
+        $this->get(route('livres.index'))
+            ->assertOk()
+            ->assertSee(Storage::disk('public')->url('livres/couverture.png'), false);
+    }
+
+    public function test_classement_affiche_couverture(): void
+    {
+        $livre = Livre::factory()->create(['image_path' => 'livres/couverture.png']);
+        Vote::factory()->create(['livre_id' => $livre->id]);
+
+        $this->get(route('classement.index'))
+            ->assertOk()
+            ->assertSee(Storage::disk('public')->url('livres/couverture.png'), false);
+    }
+
+    public function test_livres_sans_image_sans_couverture(): void
+    {
+        Livre::factory()->create(['image_path' => null]);
+
+        $this->get(route('livres.index'))
+            ->assertOk()
+            ->assertDontSee('<img', false);
     }
 }

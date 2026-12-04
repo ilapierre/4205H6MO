@@ -47,10 +47,10 @@ class LivreApiTest extends TestCase
         ]);
     }
 
-    public function test_le_proprietaire_peut_modifier_son_livre(): void
+    public function test_un_administrateur_peut_modifier_un_livre(): void
     {
-        $user = User::factory()->create();
-        $livre = Livre::factory()->for($user)->create();
+        $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
+        $livre = Livre::factory()->create();
 
         Sanctum::actingAs($user);
 
@@ -81,10 +81,9 @@ class LivreApiTest extends TestCase
         ]);
     }
 
-    public function test_la_creation_utilise_le_compte_connecte(): void
+    public function test_un_administrateur_peut_creer_un_livre(): void
     {
         $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
-        $other = User::factory()->create();
         $auteur = Auteur::factory()->create();
 
         Sanctum::actingAs($user);
@@ -93,14 +92,10 @@ class LivreApiTest extends TestCase
             'titre' => 'Créé par API',
             'genre' => 'Roman',
             'auteur_id' => $auteur->id,
-            'user_id' => $other->id,
         ])->assertStatus(201)
           ->assertJsonPath('data.titre', 'Créé par API');
 
-        $this->assertDatabaseHas('livres', [
-            'titre' => 'Créé par API',
-            'user_id' => $user->id,
-        ]);
+        $this->assertDatabaseHas('livres', ['titre' => 'Créé par API']);
     }
 
     public function test_un_membre_ne_peut_pas_creer_un_livre(): void
