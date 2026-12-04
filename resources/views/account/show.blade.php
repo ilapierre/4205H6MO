@@ -3,16 +3,15 @@
 @section('content')
     <h1>Mon compte : {{ $user->name }}</h1>
 
-    <h2>Livres</h2>
-    @forelse ($livres as $livre)
-        <h3>{{ $livre->titre }}</h3>
+    <h2>Votes</h2>
+    @forelse ($votes as $vote)
+        <h3><a href="{{ route('livres.show', $vote->livre) }}">{{ $vote->livre->titre }}</a></h3>
         <ul>
-            <li>Genre: {{ $livre->genre }}</li>
-            <li>Resumé: {{ $livre->resume }}</li>
-            <li>Statut: {{ $livre->statut }}</li>
+            <li>Genre: {{ $vote->livre->genre }}</li>
+            <li>Voté à {{ $vote->date_vote }}</li>
         </ul>
     @empty
-        <p>Aucune livre ajouté!</p>
+        <p>Aucun vote!</p>
     @endforelse
 
     <h2>Commentaires</h2>
