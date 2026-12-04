@@ -13,7 +13,7 @@ class AdminController extends Controller
     public function index()
     {
         $commentaires = Commentaire::query()
-            ->with('user:id,name')
+            ->with('user:id,name', 'livre:id,titre')
             ->latest('created_at')
             ->get();
 

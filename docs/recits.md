@@ -28,10 +28,10 @@ Ce document représente les objectifs de développement sous forme de récits ut
     - La fiche affiche au minimum le synopsis, l'auteur et le genre du livre.
     - La fiche d'un livre est accessible en cliquant sur son titre depuis la liste de vote.
 
-- [ ] 7. Comme administrateur, je veux supprimer les commentaires inappropriés afin de garder la discussion respectueuse.
+- [x] 7. **COMPLET** Comme administrateur, je veux supprimer les commentaires inappropriés afin de garder la discussion respectueuse.
     - Un administrateur peut supprimer n'importe quel commentaire.
     - Une tentative de suppression du commentaire d'un autre membre par un membre non-administrateur est refusée.
-    - **TODO** La page d'administration affiche tous les commentaires avec un bouton pour les supprimer.
+    - La page d'administration affiche tous les commentaires avec un bouton pour les supprimer.
 
 - [ ] 8. Comme administrateur, je veux modifier les informations d'un livre afin de corriger les erreurs.
     - Le formulaire contient d'avance les valeurs actuelles du livre.

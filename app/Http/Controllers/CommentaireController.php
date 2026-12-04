@@ -40,11 +40,8 @@ class CommentaireController extends Controller
     {
         Gate::authorize('delete', $commentaire);
 
-        $livre = $commentaire->livre;
-
         $commentaire->delete();
 
-        return redirect()->route('livres.show', $livre)
-            ->with('status', __('interface.comment_deleted'));
+        return back()->with('status', __('interface.comment_deleted'));
     }
 }
