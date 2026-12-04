@@ -24,6 +24,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@test.com',
         ]);
 
+        User::factory()->create([
+            'name' => 'Membre',
+            'email' => 'membre@test.com',
+        ]);
+
         Auteur::factory()
             ->count(5)
             ->has(Livre::factory()->count(3))
