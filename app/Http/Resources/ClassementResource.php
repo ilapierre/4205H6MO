@@ -18,7 +18,7 @@ class ClassementResource extends JsonResource
             'votes' => $this->votes_count,
             'url' => route('livres.show', $this->id),
             'image_url' => $this->image_path
-                ? Storage::disk('public')->url($this->image_path)
+                ? Storage::disk(config('filesystems.uploads'))->url($this->image_path)
                 : null,
             'auteur' => $this->whenLoaded('auteur', fn () => [
                 'id' => $this->auteur->id,

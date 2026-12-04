@@ -9,7 +9,7 @@
 
 <article class="livre">
     @if ($livre->image_path)
-        <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
+        <img src="{{ Storage::disk(config('filesystems.uploads'))->url($livre->image_path) }}"
              alt="{{ $livre->titre }}">
     @endif
     <div>

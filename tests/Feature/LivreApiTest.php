@@ -116,7 +116,7 @@ class LivreApiTest extends TestCase
 
     public function test_la_creation_accepte_une_image(): void
     {
-        Storage::fake('public');
+        Storage::fake(config('filesystems.uploads'));
 
         $user = User::factory()->create(['role' => User::ROLE_MANAGER]);
         $auteur = Auteur::factory()->create();
@@ -133,7 +133,7 @@ class LivreApiTest extends TestCase
         $livre = Livre::firstOrFail();
 
         $this->assertNotNull($livre->image_path);
-        Storage::disk('public')->assertExists($livre->image_path);
+        Storage::disk(config('filesystems.uploads'))->assertExists($livre->image_path);
     }
 
     public function test_un_administrateur_peut_supprimer_un_livre(): void

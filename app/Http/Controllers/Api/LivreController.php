@@ -31,8 +31,9 @@ class LivreController extends Controller
      */
     public function store(EnregistrerLivreApiRequest $request)
     {
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
         $data = $request->safe()->except('image');
-        $path = $request->file('image')?->store('livres', 'public');
+        $path = $request->file('image')?->store('livres', $uploadDisk);
 
         try {
             $livre = Livre::create([
@@ -41,7 +42,7 @@ class LivreController extends Controller
             ]);
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('public')->delete($path);
+                Storage::disk($uploadDisk)->delete($path);
             }
             throw $exception;
         }
@@ -66,8 +67,9 @@ class LivreController extends Controller
      */
     public function update(EnregistrerLivreApiRequest $request, Livre $livre): LivreResource
     {
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
         $data = $request->safe()->except('image');
-        $newPath = $request->file('image')?->store('livres', 'public');
+        $newPath = $request->file('image')?->store('livres', $uploadDisk);
         $oldPath = $livre->image_path;
 
         try {
@@ -77,13 +79,13 @@ class LivreController extends Controller
             ]);
         } catch (Throwable $exception) {
             if ($newPath) {
-                Storage::disk('public')->delete($newPath);
+                Storage::disk($uploadDisk)->delete($newPath);
             }
             throw $exception;
         }
 
         if ($newPath && $oldPath) {
-            Storage::disk('public')->delete($oldPath);
+            Storage::disk($uploadDisk)->delete($oldPath);
         }
 
         return new LivreResource($livre->load('auteur:id,nom'));
@@ -94,6 +96,7 @@ class LivreController extends Controller
      */
     public function destroy(Livre $livre)
     {
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
         Gate::authorize('delete', $livre);
 
         $imagePath = $livre->image_path;
@@ -101,7 +104,7 @@ class LivreController extends Controller
         $livre->delete();
 
         if ($imagePath) {
-            Storage::disk('public')->delete($imagePath);
+            Storage::disk($uploadDisk)->delete($imagePath);
         }
 
         return response()->noContent();
