@@ -5,6 +5,8 @@
 @section('content')
 @if (session('status')) <p>{{ session('status') }}</p> @endif
 
+<h2>{{ __('interface.books') }}</h2>
+
 <label for="search">{{ __('interface.search') }}</label>
 <input id="search" type="search" autocomplete="off"
     data-search-url="{{ route('recherche.livres') }}"
@@ -15,11 +17,20 @@
 <p id="search-status" role="status" aria-live="polite"></p>
 <ul id="search-results"></ul>
 
-<h2>{{ __('interface.books') }}</h2>
-
 @forelse ($livres as $livre)
-    <article>
-        <h3><a href="{{ route('livres.show', $livre) }}">{{ $livre->titre }}</a></h3>
+    <article class="livre">
+        @if ($livre->image_path)
+            <a href="{{ route('livres.show', $livre) }}">
+                <img src="{{ Storage::disk('public')->url($livre->image_path) }}"
+                     alt="{{ $livre->titre }}">
+            </a>
+        @endif
+        <div>
+            <h3><a href="{{ route('livres.show', $livre) }}">{{ $livre->titre }}</a></h3>
+            <p>{{ __('interface.by', ['name' => $livre->auteur->nom]) }}</p>
+            <p>{{ __('interface.genre', ['genre' => $livre->genre]) }}</p>
+            <p>{{ $livre->resume }}</p>
+        </div>
     </article>
 @empty
     <p>{{ __('interface.no_books') }}</p>
