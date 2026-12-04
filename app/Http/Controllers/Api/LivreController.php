@@ -19,7 +19,7 @@ class LivreController extends Controller
     public function index()
     {
         $livres = Livre::query()
-            ->with(['user:id,name', 'auteur:id,nom'])
+            ->with('auteur:id,nom')
             ->where('statut', '!=', StatutLivre::LU)
             ->latest('updated_at')
             ->paginate(10);
@@ -36,7 +36,7 @@ class LivreController extends Controller
         $path = $request->file('image')?->store('livres', 'public');
 
         try {
-            $livre = $request->user()->livres()->create([
+            $livre = Livre::create([
                 ...$data,
                 'image_path' => $path,
                 'statut' => StatutLivre::PROPOSE,
@@ -48,7 +48,7 @@ class LivreController extends Controller
             throw $exception;
         }
 
-        return (new LivreResource($livre->load(['user:id,name', 'auteur:id,nom'])))
+        return (new LivreResource($livre->load('auteur:id,nom')))
             ->response()
             ->setStatusCode(201);
     }
@@ -60,7 +60,7 @@ class LivreController extends Controller
     {
         abort_if($livre->statut === StatutLivre::LU, 404);
 
-        return new LivreResource($livre->load(['user:id,name', 'auteur:id,nom']));
+        return new LivreResource($livre->load('auteur:id,nom'));
     }
 
     /**
@@ -88,7 +88,7 @@ class LivreController extends Controller
             Storage::disk('public')->delete($oldPath);
         }
 
-        return new LivreResource($livre->load(['user:id,name', 'auteur:id,nom']));
+        return new LivreResource($livre->load('auteur:id,nom'));
     }
 
     /**

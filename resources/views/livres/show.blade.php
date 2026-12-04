@@ -64,7 +64,9 @@
         <h3>{{ __('interface.management') }}</h3>
 
         @can('update', $livre)
-            <p><a href="{{ route('livres.edit', $livre) }}">{{ __('interface.edit') }}</a></p>
+            <form method="get" action="{{ route('livres.edit', $livre) }}">
+                <button type="submit">{{ __('interface.edit_book') }}</button>
+            </form>
         @endcan
 
         @can('delete', $livre)

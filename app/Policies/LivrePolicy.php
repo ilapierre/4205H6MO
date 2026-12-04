@@ -23,7 +23,7 @@ class LivrePolicy
 
     public function update(User $user, Livre $livre): bool
     {
-        return $livre->user_id === $user->id;
+        return $user->role === User::ROLE_MANAGER;
     }
 
     public function delete(User $user, Livre $livre): bool

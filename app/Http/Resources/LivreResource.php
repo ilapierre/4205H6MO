@@ -24,10 +24,6 @@ class LivreResource extends JsonResource
                 'id' => $this->auteur->id,
                 'nom' => $this->auteur->nom,
             ]),
-            'user' => $this->whenLoaded('user', fn () => [
-                'id' => $this->user->id,
-                'name' => $this->user->name,
-            ]),
         ];
     }
 }

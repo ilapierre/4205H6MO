@@ -55,7 +55,6 @@ class LivreController extends Controller
                 ...$data,
                 'image_path' => $path,
                 'auteur_id' => $auteur->id,
-                'user_id' => $request->user()->id,
                 'statut' => StatutLivre::PROPOSE,
             ]);
         } catch (Throwable $exception) {

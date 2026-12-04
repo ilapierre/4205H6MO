@@ -22,7 +22,6 @@ class Livre extends Model
         'statut',
         'date_lecture',
         'image_path',
-        'user_id',
     ];
 
     protected function casts(): array
@@ -31,11 +30,6 @@ class Livre extends Model
             'date_lecture' => 'date',
             'statut' => StatutLivre::class
         ];
-    }
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
     }
 
     public function auteur(): BelongsTo

@@ -33,7 +33,7 @@ Ce document représente les objectifs de développement sous forme de récits ut
     - Une tentative de suppression du commentaire d'un autre membre par un membre non-administrateur est refusée.
     - La page d'administration affiche tous les commentaires avec un bouton pour les supprimer.
 
-- [ ] 8. Comme administrateur, je veux modifier les informations d'un livre afin de corriger les erreurs.
+- [x] 8. **COMPLET** Comme administrateur, je veux modifier les informations d'un livre afin de corriger les erreurs.
     - Le formulaire contient d'avance les valeurs actuelles du livre.
-    - Une modification invalide (titre vide, résumé vide) affiche un message d'erreur.
+    - Une modification invalide (titre vide, genre vide) affiche un message d'erreur.
     - Une modification valide est enregistrée dans la base de données.
