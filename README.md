@@ -119,7 +119,7 @@ Bookino expose une API HTTP/JSON. Les lectures sont publiques; les écritures de
 | `GET /api/livres` | `page` facultatif | Public, livres non lus | 200, avec `data`, `links` et `meta` |
 | `GET /api/livres/{livre}` | Identifiant dans l'URL | Public, livre non lu | 200 ou 404 |
 | `POST /api/livres` | `titre`, `genre`, `auteur_id`; `resume` et `image` facultatifs | Sanctum et permission de création | 201, 401, 403, 422 ou 429 |
-| `PATCH /api/livres/{livre}` | Identifiant dans l'URL; seuls les champs à modifier | Sanctum et administrateur | 200, 401, 403, 404, 422 ou 429 |
+| `PUT /api/livres/{livre}` | Identifiant dans l'URL; seuls les champs à modifier | Sanctum et administrateur | 200, 401, 403, 404, 422 ou 429 |
 | `DELETE /api/livres/{livre}` | Identifiant dans l'URL | Sanctum et administrateur | 204, 401, 403, 404 ou 429 |
 | `POST /api/login` | `email`, `password` | Public | 200 avec `token`, 422 ou 429 |
 | `POST /api/logout` | Aucun | Sanctum (jeton à révoquer) | 204 ou 401 |

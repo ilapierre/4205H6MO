@@ -37,7 +37,7 @@ class LivreApiTest extends TestCase
     {
         $livre = Livre::factory()->create();
 
-        $this->patchJson("/api/livres/{$livre->id}", [
+        $this->putJson("/api/livres/{$livre->id}", [
             'titre' => 'Tentative',
         ])->assertUnauthorized();
 
@@ -54,7 +54,7 @@ class LivreApiTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->patchJson("/api/livres/{$livre->id}", [
+        $this->putJson("/api/livres/{$livre->id}", [
             'titre' => 'Titre modifié',
         ])->assertOk()->assertJsonPath('data.titre', 'Titre modifié');
 
@@ -71,7 +71,7 @@ class LivreApiTest extends TestCase
 
         Sanctum::actingAs($other);
 
-        $this->patchJson("/api/livres/{$livre->id}", [
+        $this->putJson("/api/livres/{$livre->id}", [
             'titre' => 'Tentative',
         ])->assertForbidden();
 
@@ -164,5 +164,64 @@ class LivreApiTest extends TestCase
           ->assertJsonValidationErrors('titre');
 
         $this->assertDatabaseCount('livres', 0);
+    }
+
+    public function test_api_creation_non_connecte_refusee(): void
+    {
+        $auteur = Auteur::factory()->create();
+
+        $this->postJson('/api/livres', ['titre' => 'Livre', 'genre' => 'Roman', 'auteur_id' => $auteur->id])
+            ->assertUnauthorized();
+
+        $this->assertDatabaseCount('livres', 0);
+    }
+
+    public function test_api_suppression_non_connecte_refusee(): void
+    {
+        $livre = Livre::factory()->create();
+
+        $this->deleteJson("/api/livres/{$livre->id}")
+            ->assertUnauthorized();
+
+        $this->assertDatabaseHas('livres', ['id' => $livre->id]);
+    }
+
+    public function test_api_suppression_refusee_membre(): void
+    {
+        $livre = Livre::factory()->create();
+        Sanctum::actingAs(User::factory()->create(['role' => User::ROLE_MEMBER]));
+
+        $this->deleteJson("/api/livres/{$livre->id}")
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('livres', ['id' => $livre->id]);
+    }
+
+    public function test_api_modification_livre_absent_404(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]));
+
+        $this->putJson('/api/livres/999', ['titre' => 'Livre'])
+            ->assertNotFound();
+    }
+
+    public function test_api_suppression_livre_absent_404(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]));
+
+        $this->deleteJson('/api/livres/999')
+            ->assertNotFound();
+    }
+
+    public function test_api_modification_invalide_422(): void
+    {
+        $livre = Livre::factory()->create();
+        Sanctum::actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]));
+
+        $this->putJson("/api/livres/{$livre->id}", ['titre' => ''])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('titre');
+
+        $this->assertDatabaseHas('livres', ['id' => $livre->id, 'titre' => $livre->titre]);
     }
 }
