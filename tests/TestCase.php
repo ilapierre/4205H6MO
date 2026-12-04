@@ -15,6 +15,6 @@ abstract class TestCase extends BaseTestCase
 
         Http::preventStrayRequests();
         Notification::fake();
-        Storage::fake('public');
+        Storage::fake(config('filesystems.uploads'));
     }
 }

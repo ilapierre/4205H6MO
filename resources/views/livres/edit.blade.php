@@ -11,6 +11,8 @@
     @include('livres._form')
 </form>
 
+<p><a href="{{ route('livres.show', $livre) }}">{{ __('interface.cancel') }}</a></p>
+
 @if ($livre->image_path)
     <form id="supprimer-image" method="post" action="{{ route('livres.image.destroy', $livre) }}">
         @csrf

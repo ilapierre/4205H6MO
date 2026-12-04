@@ -8,25 +8,30 @@
     @stack('scripts')
 </head>
 <body>
-    @auth
-        <form method="post" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit">Se déconnecter</button>
-        </form>
-        <a href="{{ route('account.show') }}">
-            <button>Mon compte</button>
-        </a>
-    @else
-        <a href="{{ route('login') }}">Connexion</a>
-        <a href="{{ route('register') }}">Inscription</a>
-    @endauth
-
-    @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
-        <a href="{{ route('admin.index') }}">Administration</a>
-    @endif
-
     <header>
         <h1><a href="{{ route('livres.index') }}">Bookino</a></h1>
+        <nav class="barre">
+            <a href="{{ route('livres.index') }}">{{ __('interface.books_link') }}</a>
+            <a href="{{ route('spa', ['path' => 'classement']) }}">{{ __('interface.classement') }}</a>
+            <a href="{{ route('historique.index') }}">{{ __('interface.history') }}</a>
+            @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
+                <a href="{{ route('admin.index') }}">Administration</a>
+            @endif
+            <span class="compte">
+                @auth
+                    <a href="{{ route('account.show') }}">Mon compte</a>
+                    |
+                    <form class="deconnexion" method="post" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Se déconnecter</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">{{ __('interface.login') }}</a>
+                    |
+                    <a href="{{ route('register') }}">{{ __('interface.register') }}</a>
+                @endauth
+            </span>
+        </nav>
     </header>
 
     <main>

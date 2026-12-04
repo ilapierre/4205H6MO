@@ -53,13 +53,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function livres(): HasMany
-    {
-        return $this->hasMany(Livre::class);
-    }
-
     public function commentaires(): HasMany
     {
         return $this->hasMany(Commentaire::class);
+    }
+
+    public function votes(): HasMany
+    {
+        return $this->hasMany(Vote::class);
     }
 }

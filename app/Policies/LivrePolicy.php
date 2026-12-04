@@ -9,16 +9,25 @@ class LivrePolicy
 {
     public function create(User $user): bool
     {
-        return in_array($user->role, [User::ROLE_MEMBER, User::ROLE_MANAGER], true);
+        return $user->role === User::ROLE_MANAGER;
+    }
+
+    public function voter(User $user, Livre $livre): bool
+    {
+        return $livre->date_lecture === null
+            && ! $livre->votes()->where('user_id', $user->id)->exists()
+            && ! $user->votes()
+                ->whereBetween('date_vote', [now()->startOfMonth(), now()->endOfMonth()])
+                ->exists();
     }
 
     public function update(User $user, Livre $livre): bool
     {
-        return $livre->user_id === $user->id;
+        return $user->role === User::ROLE_MANAGER;
     }
 
     public function delete(User $user, Livre $livre): bool
     {
-        return $this->update($user, $livre);
+        return $user->role === User::ROLE_MANAGER;
     }
 }

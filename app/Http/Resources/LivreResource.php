@@ -15,18 +15,13 @@ class LivreResource extends JsonResource
             'titre' => $this->titre,
             'resume' => $this->resume,
             'genre' => $this->genre,
-            'statut' => $this->statut,
             'date_lecture' => $this->date_lecture?->toISOString(),
             'image_url' => $this->image_path
-                ? Storage::disk('public')->url($this->image_path)
+                ? Storage::disk(config('filesystems.uploads'))->url($this->image_path)
                 : null,
             'auteur' => $this->whenLoaded('auteur', fn () => [
                 'id' => $this->auteur->id,
                 'nom' => $this->auteur->nom,
-            ]),
-            'user' => $this->whenLoaded('user', fn () => [
-                'id' => $this->user->id,
-                'name' => $this->user->name,
             ]),
         ];
     }

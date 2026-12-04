@@ -46,6 +46,6 @@ class UserFactory extends Factory
 
     public function admin(): static
     {
-        return $this->state(fn () => ['est_admin' => true]);
+        return $this->state(fn () => ['est_admin' => true, 'role' => User::ROLE_MANAGER]);
     }
 }
